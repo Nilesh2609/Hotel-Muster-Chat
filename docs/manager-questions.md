@@ -1,5 +1,7 @@
 # Fragen an die Hotelleitung / Questions for the hotel manager
 
+The contradictions (section A) are also in `docs/Widersprueche-Website.docx`, a printable Word version with the exact website quotes side by side.
+
 For the 30-minute knowledge base check (Roadmap step 0). Website checked on 27.10.2026.
 Write the answer in the last column. "Unbekannt" is a fine answer: the bot will then say it doesn't know and give the phone number.
 
@@ -14,6 +16,7 @@ Write the answer in the last column. "Unbekannt" is a fine answer: the bot will 
 | A3 | Alle Zimmerseiten nennen Frühstück als Inklusivleistung. Ist Frühstück bei **jeder Online-Buchung** inklusive? Ohne Frühstück nur bei Direktbuchung? | Is breakfast included in every online booking? Booking without breakfast only by phone/email? | |
 | A4 | Rezeption montags bis **1:00 Uhr**, sonst bis 0:00 Uhr: Ist das richtig? | Reception open until 1:00 on Mondays only: correct? | |
 | A5 | Website nennt „Zimmer und **Apartments**“, aber nur 6 Zimmertypen. Gibt es buchbare Apartments? | The site mentions apartments. Can guests book them? | |
+| A6 | Late-Check-Out: FAQ sagt „eventuell fallen Gebühren an“, AGB sagt „bei verspäteter Abreise wird auch die Folgenacht in Rechnung gestellt“. Was gilt? | Late check-out: "fees may apply" (FAQ) or "next night is charged" (terms)? | |
 
 ## B. Häufige Gästefragen ohne Antwort / Common guest questions with no answer yet
 
