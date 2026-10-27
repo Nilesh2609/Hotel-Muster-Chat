@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // The chat route reads content/*.md at runtime; make sure Vercel ships those files with it.
+  outputFileTracingIncludes: {
+    "/api/chat": ["./content/**/*.md"],
+  },
 };
 
 export default nextConfig;

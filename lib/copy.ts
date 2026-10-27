@@ -26,7 +26,17 @@ export type Copy = {
     book: string;
   };
   footerNote: string;
+  apiErrors: {
+    badRequest: string;
+    tooManyMessages: string;
+    messageTooLong: string;
+    server: string;
+  };
 };
+
+// Every error names the phone number and email, so a guest is never stuck.
+const contactDe = `Sie erreichen uns unter ${contact.phoneDisplay} oder ${contact.email}.`;
+const contactEn = `You can reach us at ${contact.phoneDisplay} or ${contact.email}.`;
 
 export const copy: Record<Lang, Copy> = {
   de: {
@@ -44,6 +54,12 @@ export const copy: Record<Lang, Copy> = {
     },
     footerNote:
       "KI-Assistent (Prototyp). Antworten können fehlerhaft sein. Buchungen nur über die Rezeption oder die Online-Buchung.",
+    apiErrors: {
+      badRequest: `Ihre Nachricht konnte nicht gelesen werden. Bitte laden Sie die Seite neu und versuchen Sie es erneut. ${contactDe}`,
+      tooManyMessages: `Dieser Chat ist sehr lang geworden. Bitte starten Sie einen neuen Chat. ${contactDe}`,
+      messageTooLong: `Ihre Nachricht ist zu lang (maximal 1.000 Zeichen). Bitte kürzen Sie sie. ${contactDe}`,
+      server: `Entschuldigung, da ist etwas schiefgelaufen. Bitte versuchen Sie es erneut. ${contactDe}`,
+    },
   },
   en: {
     title: "Hotel Rennschuh",
@@ -60,5 +76,11 @@ export const copy: Record<Lang, Copy> = {
     },
     footerNote:
       "AI assistant (prototype). Answers can be wrong. Bookings only via reception or online booking.",
+    apiErrors: {
+      badRequest: `We couldn't read your message. Please reload the page and try again. ${contactEn}`,
+      tooManyMessages: `This chat has become very long. Please start a new chat. ${contactEn}`,
+      messageTooLong: `Your message is too long (maximum 1,000 characters). Please shorten it. ${contactEn}`,
+      server: `Sorry, something went wrong. Please try again. ${contactEn}`,
+    },
   },
 };
