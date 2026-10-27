@@ -1,6 +1,6 @@
 # Rooms and prices
 
-Source: rennschuh.de, collected 26.10.2026.
+Source: rennschuh.de, collected 26.10.2026. Room details updated from each room page on 27.10.2026.
 
 ## Room types and starting prices (per night)
 Prices are "from" prices on the website. The real price depends on the date and availability. Never confirm a price; point to the booking link or reception.
@@ -22,14 +22,28 @@ Prices are "from" prices on the website. The real price depends on the date and 
 - No air conditioning.
 - Non-smoking. Smoking in rooms is strictly forbidden and will be charged. Ashtrays are outside the entrance.
 
-## Komfort Doppelzimmer (details from its room page)
-- One double bed (two single beds on request).
-- Included in the price: breakfast, Wi-Fi, pool access.
-- Equipment: desk with chair, flat-screen TV (satellite), telephone, soundproof ceiling, blackout curtains, bathroom with shower, toilet and towels, hairdryer.
-- On request, extra cost: sauna (fee), dog (€8 per night), rollaway bed (€10 per night), baby cot (price not stated).
+## Included in the price (all 6 room types)
+- Breakfast, Wi-Fi, pool access.
+
+## Equipment in all 6 room types
+- Desk with chair, flat-screen TV (satellite), telephone, bathroom with shower, toilet and towels, hairdryer.
+
+## Room by room (from each room page)
+
+| Room | Beds | Soundproof ceiling + blackout curtains | Extra on request |
+|---|---|---|---|
+| Klassik Einzelzimmer | One single bed (90 cm) | Not listed | Sauna (fee), dog (€8 per night) |
+| Komfort Einzelzimmer | One single bed (from 120 cm) | Yes | Sauna (fee), dog (€8 per night), baby cot |
+| Standard Zweibettzimmer | Two single beds | Yes | Sauna (fee), dog (€8 per night) |
+| Komfort Doppelzimmer | One double bed (two single beds on request) | Yes | Sauna (fee), dog (€8 per night), rollaway bed (€10 per night), baby cot |
+| Dreibettzimmer | Three single beds | Not listed | Sauna (fee), dog (€8 per night), baby cot |
+| Vierbettzimmer | Two single beds and one double bed | Yes | Sauna (fee), dog (€8 per night), rollaway bed (€10 per night), baby cot |
+
+- Baby cot price: not stated on the website.
+- Rollaway bed: only listed for the Komfort Doppelzimmer and the Vierbettzimmer.
 
 ## Booking notes
 - Booking without breakfast is possible. Direct bookings by phone or email can get a tailored offer.
 - Adjacent rooms can be requested when booking, but can't be guaranteed.
-- A booking doesn't guarantee a specific room number. If the booked room isn't available, the hotel provides an equivalent room.
+- A booking doesn't guarantee a specific room number. If the booked room isn't available, the hotel provides an equivalent room, in the hotel or in another property (per the terms, AGB).
 - Group rates: on request via phone, email or the contact form.

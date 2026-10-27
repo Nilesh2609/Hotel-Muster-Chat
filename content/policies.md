@@ -1,11 +1,12 @@
 # Policies
 
-Source: rennschuh.de (FAQ and AGB), collected 26.10.2026.
+Source: rennschuh.de (FAQ and AGB), collected 26.10.2026, updated 27.10.2026.
 
 ## Cancellation
 - Free cancellation until 18:00 on the day of arrival.
 - Exceptions: group bookings, special rates and trade-fair bookings have their own conditions.
 - Later cancellation or no-show: 80% of the first night's price is charged.
+- No-show: following nights are not refunded (per the terms, AGB).
 - Cancellations must be made in writing (email) or through the booking portal used.
 
 ## Payment
