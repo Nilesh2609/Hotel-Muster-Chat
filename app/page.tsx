@@ -9,11 +9,20 @@ import { copy, type Lang } from "@/lib/copy";
 // Browser language is read on the client only: the server always renders German,
 // then React switches after hydration, so there's no hydration mismatch.
 const noSubscribe = () => () => {};
-const browserLang = (): Lang => (navigator.language.toLowerCase().startsWith("de") ? "de" : "en");
+const browserLang = (): Lang => {
+  // An embedding page can force the language with ?lang=en or ?lang=de.
+  const param = new URLSearchParams(window.location.search).get("lang");
+  if (param === "de" || param === "en") return param;
+  return navigator.language.toLowerCase().startsWith("de") ? "de" : "en";
+};
 const serverLang = (): Lang => "de";
+// ?embed=1: compact layout without the header, for a later iframe on rennschuh.de.
+const isEmbed = () => new URLSearchParams(window.location.search).get("embed") === "1";
+const serverEmbed = () => false;
 
 export default function Home() {
   const detected = useSyncExternalStore(noSubscribe, browserLang, serverLang);
+  const embed = useSyncExternalStore(noSubscribe, isEmbed, serverEmbed);
   const [chosen, setChosen] = useState<Lang | null>(null);
   const lang = chosen ?? detected;
   const t = copy[lang];
@@ -24,16 +33,23 @@ export default function Home() {
   }, [lang]);
 
   return (
-    <div className="flex h-dvh justify-center bg-muted">
+    <div className={`flex h-dvh justify-center ${embed ? "bg-background" : "bg-muted"}`}>
       <main className="flex h-full w-full max-w-[640px] flex-col bg-background">
-        <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-2">
-          <h1 className="text-lg font-semibold">{t.title}</h1>
-          <LanguageToggle lang={lang} onChange={setChosen} label={t.languageLabel} />
-        </header>
+        {embed ? (
+          // No visible header in embed mode; the page still needs one heading for screen readers.
+          <h1 className="sr-only">{t.title}</h1>
+        ) : (
+          <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-2">
+            <h1 className="text-lg font-semibold">{t.title}</h1>
+            <LanguageToggle lang={lang} onChange={setChosen} label={t.languageLabel} />
+          </header>
+        )}
 
-        <Chat lang={lang} t={t} />
+        <Chat lang={lang} t={t} compact={embed} />
 
-        <footer className="space-y-2 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <footer
+          className={`space-y-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] ${embed ? "px-3 pt-2" : "px-4 pt-2"}`}
+        >
           <ContactBar t={t} />
           <p className="text-xs text-muted-foreground">{t.footerNote}</p>
         </footer>

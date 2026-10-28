@@ -12,9 +12,21 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const description =
+  "KI-Assistent von Hotel Rennschuh, Göttingen (Prototyp) · AI assistant of Hotel Rennschuh, Göttingen (prototype)";
+
 export const metadata: Metadata = {
   title: "Hotel Rennschuh – Chat",
-  description: "KI-Assistent von Hotel Rennschuh, Göttingen (Prototyp).",
+  description,
+  // Link preview (WhatsApp, LinkedIn, …) in both languages: German first, English second.
+  openGraph: {
+    type: "website",
+    siteName: "Hotel Rennschuh",
+    title: "Hotel Rennschuh – Chat",
+    description,
+    locale: "de_DE",
+    alternateLocale: ["en_GB"],
+  },
   // Prototype: keep it out of search engines.
   robots: { index: false, follow: false },
 };

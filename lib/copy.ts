@@ -19,6 +19,8 @@ export type Copy = {
   inputLabel: string;
   inputPlaceholder: string;
   send: string;
+  newChat: string;
+  newChatConfirm: string;
   stop: string;
   tryAgain: string;
   typing: string;
@@ -57,6 +59,8 @@ export const copy: Record<Lang, Copy> = {
     inputLabel: "Ihre Frage",
     inputPlaceholder: "Stellen Sie Ihre Frage …",
     send: "Senden",
+    newChat: "Neuer Chat",
+    newChatConfirm: "Diesen Chat löschen und neu beginnen?",
     stop: "Stopp",
     tryAgain: "Erneut versuchen",
     typing: "Der Assistent schreibt …",
@@ -97,6 +101,8 @@ export const copy: Record<Lang, Copy> = {
     inputLabel: "Your question",
     inputPlaceholder: "Type your question …",
     send: "Send",
+    newChat: "New chat",
+    newChatConfirm: "Clear this chat and start over?",
     stop: "Stop",
     tryAgain: "Try again",
     typing: "The assistant is typing …",

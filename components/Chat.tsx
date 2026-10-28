@@ -2,6 +2,7 @@
 
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
+import { RotateCcw } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { MessageBubble, renderReply } from "@/components/MessageBubble";
 import { SuggestedQuestions } from "@/components/SuggestedQuestions";
@@ -19,7 +20,7 @@ function messageText(message: UIMessage): string {
   return message.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
 }
 
-export function Chat({ lang, t }: { lang: Lang; t: Copy }) {
+export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compact?: boolean }) {
   const transport = useMemo(
     () =>
       new DefaultChatTransport({
@@ -33,7 +34,8 @@ export function Chat({ lang, t }: { lang: Lang; t: Copy }) {
     [],
   );
 
-  const { messages, sendMessage, status, error, stop, regenerate } = useChat({ transport });
+  const { messages, setMessages, sendMessage, status, error, stop, regenerate, clearError } =
+    useChat({ transport });
   const busy = status === "submitted" || status === "streaming";
 
   const [draft, setDraft] = useState("");
@@ -70,6 +72,17 @@ export function Chat({ lang, t }: { lang: Lang; t: Copy }) {
     setDraft("");
   }
 
+  function newChat() {
+    // The browser's own confirm dialog: simple, and works with keyboard and screen readers.
+    if (!window.confirm(t.newChatConfirm)) return;
+    if (busy) void stop();
+    clearError();
+    setMessages([]);
+    setDraft("");
+    atBottomRef.current = true;
+    inputRef.current?.focus();
+  }
+
   function onKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
     // Enter sends, Shift+Enter adds a new line. Ignore Enter while an IME is composing.
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -83,7 +96,7 @@ export function Chat({ lang, t }: { lang: Lang; t: Copy }) {
       <div
         ref={listRef}
         onScroll={onScroll}
-        className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4"
+        className={`min-h-0 flex-1 space-y-3 overflow-y-auto ${compact ? "px-3 py-3" : "px-4 py-4"}`}
       >
         {/* Static welcome, shown in the current language and never sent to the model. */}
         <MessageBubble role="assistant" text={t.welcome} speakerLabel={t.assistant} newTabLabel={t.newTab} />
@@ -144,12 +157,20 @@ export function Chat({ lang, t }: { lang: Lang; t: Copy }) {
       </div>
 
       <form
-        className="border-t border-border px-4 pt-3"
+        className={`border-t border-border ${compact ? "px-3 pt-2" : "px-4 pt-3"}`}
         onSubmit={(e) => {
           e.preventDefault();
           send(draft);
         }}
       >
+        {messages.length > 0 && (
+          <div className="mb-2 flex justify-end">
+            <Button type="button" variant="ghost" className="h-11 px-3 text-sm" onClick={newChat}>
+              <RotateCcw aria-hidden="true" />
+              {t.newChat}
+            </Button>
+          </div>
+        )}
         <label htmlFor="question" className="sr-only">
           {t.inputLabel}
         </label>
