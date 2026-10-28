@@ -1,0 +1,45 @@
+"use client";
+
+import type { Lang } from "@/lib/copy";
+
+const OPTIONS: { value: Lang; short: string; name: string }[] = [
+  { value: "de", short: "DE", name: "Deutsch" },
+  { value: "en", short: "EN", name: "English" },
+];
+
+export function LanguageToggle({
+  lang,
+  onChange,
+  label,
+}: {
+  lang: Lang;
+  onChange: (lang: Lang) => void;
+  label: string;
+}) {
+  return (
+    <div role="group" aria-label={label} className="flex rounded-lg border border-border p-0.5">
+      {OPTIONS.map((o) => {
+        const active = o.value === lang;
+        return (
+          <button
+            key={o.value}
+            type="button"
+            lang={o.value}
+            aria-pressed={active}
+            aria-label={o.name}
+            onClick={() => onChange(o.value)}
+            // Active state is shown by fill and bold weight, not by colour alone.
+            className={
+              "min-h-11 min-w-11 rounded-md px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 " +
+              (active
+                ? "bg-primary font-bold text-primary-foreground"
+                : "font-medium text-foreground hover:bg-muted")
+            }
+          >
+            {o.short}
+          </button>
+        );
+      })}
+    </div>
+  );
+}

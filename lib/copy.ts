@@ -19,12 +19,23 @@ export type Copy = {
   inputLabel: string;
   inputPlaceholder: string;
   send: string;
+  stop: string;
+  tryAgain: string;
+  typing: string;
+  charCount: (used: number, max: number) => string;
+  you: string;
+  assistant: string;
+  languageLabel: string;
+  suggestionsLabel: string;
+  suggestions: { label: string; question: string }[];
   error: string;
   contact: {
+    label: string;
     call: string;
     email: string;
     book: string;
   };
+  newTab: string;
   footerNote: string;
   apiErrors: {
     badRequest: string;
@@ -46,12 +57,30 @@ export const copy: Record<Lang, Copy> = {
     inputLabel: "Ihre Frage",
     inputPlaceholder: "Stellen Sie Ihre Frage …",
     send: "Senden",
+    stop: "Stopp",
+    tryAgain: "Erneut versuchen",
+    typing: "Der Assistent schreibt …",
+    charCount: (used, max) => `${used.toLocaleString("de-DE")} / ${max.toLocaleString("de-DE")} Zeichen`,
+    you: "Sie",
+    assistant: "Assistent",
+    languageLabel: "Sprache",
+    suggestionsLabel: "Häufige Fragen",
+    suggestions: [
+      { label: "Check-in-Zeiten", question: "Wann sind Check-in und Check-out?" },
+      { label: "Frühstück", question: "Wann gibt es Frühstück?" },
+      { label: "Parken", question: "Gibt es Parkplätze am Hotel?" },
+      { label: "Hund mitbringen", question: "Darf ich meinen Hund mitbringen?" },
+      { label: "Pool & Sauna", question: "Wann sind Pool und Sauna geöffnet?" },
+      { label: "Anfahrt mit Bus", question: "Wie komme ich mit dem Bus vom Bahnhof zum Hotel?" },
+    ],
     error: `Entschuldigung, da ist etwas schiefgelaufen. Bitte versuchen Sie es erneut oder kontaktieren Sie uns: ${contact.phoneDisplay} oder ${contact.email}.`,
     contact: {
+      label: "Kontakt",
       call: "Anrufen",
       email: "E-Mail",
       book: "Online buchen",
     },
+    newTab: "öffnet in neuem Tab",
     footerNote:
       "KI-Assistent (Prototyp). Antworten können fehlerhaft sein. Buchungen nur über die Rezeption oder die Online-Buchung.",
     apiErrors: {
@@ -68,12 +97,30 @@ export const copy: Record<Lang, Copy> = {
     inputLabel: "Your question",
     inputPlaceholder: "Type your question …",
     send: "Send",
+    stop: "Stop",
+    tryAgain: "Try again",
+    typing: "The assistant is typing …",
+    charCount: (used, max) => `${used.toLocaleString("en-GB")} / ${max.toLocaleString("en-GB")} characters`,
+    you: "You",
+    assistant: "Assistant",
+    languageLabel: "Language",
+    suggestionsLabel: "Common questions",
+    suggestions: [
+      { label: "Check-in times", question: "What are the check-in and check-out times?" },
+      { label: "Breakfast", question: "When is breakfast served?" },
+      { label: "Parking", question: "Is there parking at the hotel?" },
+      { label: "Bringing a dog", question: "Can I bring my dog?" },
+      { label: "Pool & sauna", question: "When are the pool and sauna open?" },
+      { label: "Bus from the station", question: "How do I get from the train station to the hotel by bus?" },
+    ],
     error: `Sorry, something went wrong. Please try again or contact us: ${contact.phoneDisplay} or ${contact.email}.`,
     contact: {
+      label: "Contact",
       call: "Call",
       email: "Email",
       book: "Book online",
     },
+    newTab: "opens in a new tab",
     footerNote:
       "AI assistant (prototype). Answers can be wrong. Bookings only via reception or online booking.",
     apiErrors: {

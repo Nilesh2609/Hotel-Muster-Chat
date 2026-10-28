@@ -1,43 +1,42 @@
-import { copy } from "@/lib/copy";
+"use client";
 
-// Placeholder for Task 1. The real chat replaces this in Task 3.
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { Chat } from "@/components/Chat";
+import { ContactBar } from "@/components/ContactBar";
+import { LanguageToggle } from "@/components/LanguageToggle";
+import { copy, type Lang } from "@/lib/copy";
+
+// Browser language is read on the client only: the server always renders German,
+// then React switches after hydration, so there's no hydration mismatch.
+const noSubscribe = () => () => {};
+const browserLang = (): Lang => (navigator.language.toLowerCase().startsWith("de") ? "de" : "en");
+const serverLang = (): Lang => "de";
+
 export default function Home() {
-  const t = copy.de;
+  const detected = useSyncExternalStore(noSubscribe, browserLang, serverLang);
+  const [chosen, setChosen] = useState<Lang | null>(null);
+  const lang = chosen ?? detected;
+  const t = copy[lang];
+
+  // Keep <html lang> in sync so screen readers pronounce the text correctly.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   return (
-    <div className="flex flex-1 justify-center bg-zinc-50">
-      <main className="flex w-full max-w-[640px] flex-1 flex-col bg-white">
-        <header className="border-b border-zinc-200 px-4 py-3">
-          <h1 className="text-lg font-semibold text-zinc-900">{t.title}</h1>
+    <div className="flex h-dvh justify-center bg-muted">
+      <main className="flex h-full w-full max-w-[640px] flex-col bg-background">
+        <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-2">
+          <h1 className="text-lg font-semibold">{t.title}</h1>
+          <LanguageToggle lang={lang} onChange={setChosen} label={t.languageLabel} />
         </header>
 
-        <section className="flex-1 px-4 py-4">
-          <p className="max-w-[85%] rounded-2xl rounded-tl-sm bg-zinc-100 px-4 py-3 text-base text-zinc-900">
-            {t.welcome}
-          </p>
-        </section>
+        <Chat lang={lang} t={t} />
 
-        <form className="flex gap-2 border-t border-zinc-200 px-4 py-3">
-          <label htmlFor="question" className="sr-only">
-            {t.inputLabel}
-          </label>
-          <input
-            id="question"
-            type="text"
-            disabled
-            placeholder={t.inputPlaceholder}
-            className="min-h-11 min-w-0 flex-1 rounded-lg border border-zinc-300 px-3 text-base disabled:cursor-not-allowed disabled:bg-zinc-100"
-          />
-          <button
-            type="submit"
-            disabled
-            className="min-h-11 rounded-lg bg-zinc-900 px-4 text-base font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {t.send}
-          </button>
-        </form>
-
-        <footer className="px-4 pb-4 text-xs text-zinc-600">{t.footerNote}</footer>
+        <footer className="space-y-2 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <ContactBar t={t} />
+          <p className="text-xs text-muted-foreground">{t.footerNote}</p>
+        </footer>
       </main>
     </div>
   );
