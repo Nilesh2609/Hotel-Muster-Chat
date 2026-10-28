@@ -1,4 +1,6 @@
 import {
+  APICallError,
+  RetryError,
   convertToModelMessages,
   createUIMessageStream,
   createUIMessageStreamResponse,
@@ -72,8 +74,11 @@ export async function POST(req: Request) {
     const modelMessages = await convertToModelMessages(messages);
     answer = await answerQuestion({ messages: modelMessages, lang });
   } catch (err) {
-    const name = err instanceof Error ? err.name : "UnknownError";
-    console.error(`[chat] request ${requestId} failed: ${name}`);
+    // Error type and HTTP status only: enough to diagnose, never any chat text.
+    const cause = RetryError.isInstance(err) ? err.lastError : err;
+    const name = cause instanceof Error ? cause.name : "UnknownError";
+    const status = APICallError.isInstance(cause) ? ` (status ${cause.statusCode})` : "";
+    console.error(`[chat] request ${requestId} failed: ${name}${status}`);
     return jsonError(t.server, 500, requestId);
   }
 
