@@ -184,7 +184,7 @@ evals/questions.json
 - [ ] 0. Knowledge base checked with the hotel manager (manual)
 - [x] 1. Initialize + deploy (live: https://rennschuh-chat.vercel.app)
 - [x] 2. Knowledge base loader, LLM router, `/api/chat`
-- [ ] 3. Chat UI (DE/EN, suggested questions, contact bar)
+- [x] 3. Chat UI (DE/EN, suggested questions, contact bar)
 - [ ] 4. Guardrails + eval script (20 questions)
 - [ ] 5. Demo polish (optional)
 
@@ -195,3 +195,4 @@ evals/questions.json
 - 2026-10-26: Knowledge base received as one file and split into the 10 `content/` files word for word (approved by Nilesh).
 - 2026-10-28: Gemini model changed from `gemini-2.5-flash` to `gemini-3.6-flash`. With a new free API key, Google answered 404 (model not found) for 2.5 Flash, although its docs still list it. 3.6 Flash is free, stable, and Google's named replacement for the 2.5 Flash previews. Thinking set to `thinkingLevel: "low"` (Gemini 3 models use levels, not a token budget).
 - 2026-10-28: Groq fallback now also triggers when Gemini is overloaded or briefly down (HTTP 500/502/503/504, "UNAVAILABLE"), not only on 429. Gemini returned 503 during testing and the guest got an error instead of an answer (approved by Nilesh).
+- 2026-10-28: Gemini thinking lowered from `low` to `minimal`. Live answers took 7–9 s with `low` (target ≤ 5 s). Quality to be confirmed by the Task 4 eval (approved by Nilesh).

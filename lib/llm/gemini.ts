@@ -18,8 +18,8 @@ export async function callGeminiWithMessages(
     // No silent retries: on a rate limit we want to hand over to Groq at once.
     maxRetries: 0,
     providerOptions: {
-      // Short FAQ answers need little "thinking"; a low level keeps replies fast.
-      google: { thinkingConfig: { thinkingLevel: "low" } },
+      // Short FAQ answers need almost no "thinking"; minimal keeps replies under ~5 s.
+      google: { thinkingConfig: { thinkingLevel: "minimal" } },
     },
   });
 
