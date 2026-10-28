@@ -8,8 +8,9 @@ type Role = "user" | "assistant";
 const SAFE_HREF = /^(https?:\/\/|mailto:|tel:)/i;
 
 // One pass over the text finds, in order: [label](url), **bold**, bare URLs, emails, +49 phone numbers.
+// Phone numbers may use typographic hyphens (e.g. U+2011 "9009‑0"), which the model sometimes writes.
 const INLINE =
-  /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|(https?:\/\/[^\s<>()]*[^\s<>().,;:!?"'])|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|(\+49[\d\s\-/()]{6,}\d)/g;
+  /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|(https?:\/\/[^\s<>()]*[^\s<>().,;:!?"'])|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|(\+49[\d\s\-‐-–/()]{6,}\d)/g;
 
 function linkProps(href: string) {
   return /^https?:/i.test(href)
