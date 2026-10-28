@@ -3,15 +3,20 @@ import { APICallError, RetryError, type ModelMessage } from "ai";
 import { callGeminiWithMessages } from "./gemini";
 import { callGroqWithMessages } from "./groq";
 
-function isRateLimitError(err: unknown): boolean {
+// Rate limited (429) or Google overloaded / briefly down (5xx): worth trying Groq.
+const FALLBACK_STATUSES = new Set([429, 500, 502, 503, 504]);
+
+function shouldFallBack(err: unknown): boolean {
   // The AI SDK wraps errors in a RetryError after retrying; look at the last real error.
   if (RetryError.isInstance(err)) {
-    return isRateLimitError(err.lastError);
+    return shouldFallBack(err.lastError);
   }
   if (APICallError.isInstance(err)) {
+    const body = err.responseBody ?? "";
     return (
-      err.statusCode === 429 ||
-      (err.responseBody ?? "").includes("RESOURCE_EXHAUSTED")
+      (err.statusCode !== undefined && FALLBACK_STATUSES.has(err.statusCode)) ||
+      body.includes("RESOURCE_EXHAUSTED") ||
+      body.includes("UNAVAILABLE")
     );
   }
   if (typeof err !== "object" || err === null) {
@@ -29,10 +34,14 @@ function isRateLimitError(err: unknown): boolean {
     response?.status;
   const codeStr =
     typeof code === "string" ? code : code != null ? String(code) : "";
-  return code === 429 || codeStr === "RESOURCE_EXHAUSTED";
+  return (
+    (typeof code === "number" && FALLBACK_STATUSES.has(code)) ||
+    codeStr === "RESOURCE_EXHAUSTED" ||
+    codeStr === "UNAVAILABLE"
+  );
 }
 
-/** Gemini first; Groq when Gemini is rate-limited. */
+/** Gemini first; Groq when Gemini is rate-limited or overloaded. */
 export async function generateReply(input: {
   system: string;
   messages: ModelMessage[];
@@ -40,7 +49,7 @@ export async function generateReply(input: {
   try {
     return await callGeminiWithMessages(input.system, input.messages);
   } catch (err) {
-    if (isRateLimitError(err)) {
+    if (shouldFallBack(err)) {
       return await callGroqWithMessages(input.system, input.messages);
     }
     throw err;

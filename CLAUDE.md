@@ -50,7 +50,7 @@ Browser (/)
                                                         ├─ loadKnowledgeBase()  ← content/*.md
                                                         ├─ buildSystemPrompt(knowledge, lang)
                                                         └─ generateReply()  → Gemini 3.6 Flash
-                                                                              ↳ Groq (GPT-OSS 120B) on 429
+                                                                              ↳ Groq (GPT-OSS 120B) on 429 / 5xx
 scripts/eval.ts ── answerQuestion() (same function as the route) ── prints pass/fail report
 ```
 
@@ -138,7 +138,7 @@ evals/questions.json
 | Name | Where | Notes |
 |---|---|---|
 | `GOOGLE_GENERATIVE_AI_API_KEY` | `.env.local`, Vercel | From Google AI Studio, free tier |
-| `GROQ_API_KEY` | `.env.local`, Vercel | From console.groq.com, free tier, fallback on 429 |
+| `GROQ_API_KEY` | `.env.local`, Vercel | From console.groq.com, free tier, fallback on 429 or 5xx |
 
 ---
 
@@ -194,3 +194,4 @@ evals/questions.json
 - 2026-10-26: Groq fallback model changed from `llama-3.3-70b-versatile` to `openai/gpt-oss-120b`. Groq shut down Llama 3.3 70B on the free tier on 16 Aug 2026 and names GPT-OSS 120B as its stable replacement. (Note: `gemini-2.5-flash` has no Gemini API shutdown date yet but is retired on Google Cloud as of 20 Oct 2026; keep its model name in one constant.)
 - 2026-10-26: Knowledge base received as one file and split into the 10 `content/` files word for word (approved by Nilesh).
 - 2026-10-28: Gemini model changed from `gemini-2.5-flash` to `gemini-3.6-flash`. With a new free API key, Google answered 404 (model not found) for 2.5 Flash, although its docs still list it. 3.6 Flash is free, stable, and Google's named replacement for the 2.5 Flash previews. Thinking set to `thinkingLevel: "low"` (Gemini 3 models use levels, not a token budget).
+- 2026-10-28: Groq fallback now also triggers when Gemini is overloaded or briefly down (HTTP 500/502/503/504, "UNAVAILABLE"), not only on 429. Gemini returned 503 during testing and the guest got an error instead of an answer (approved by Nilesh).

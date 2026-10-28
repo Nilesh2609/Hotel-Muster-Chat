@@ -22,7 +22,7 @@ Other commands:
 | Name | Where | Notes |
 |---|---|---|
 | `GOOGLE_GENERATIVE_AI_API_KEY` | `.env.local`, Vercel | From Google AI Studio, free tier |
-| `GROQ_API_KEY` | `.env.local`, Vercel | From console.groq.com, free tier, fallback on 429 |
+| `GROQ_API_KEY` | `.env.local`, Vercel | From console.groq.com, free tier, fallback on 429 or 5xx |
 
 Both keys are server-only. Never prefix them with `NEXT_PUBLIC_` and never commit `.env.local`.
 

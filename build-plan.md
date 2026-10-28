@@ -61,7 +61,7 @@ When done, tell me how to test it locally, then the exact steps to push to GitHu
 Read CLAUDE.md (sections 3, 4, 5, 8). Goal: an API route that answers guest questions from the knowledge base, using the same approach as my nileshai repo.
 
 Do:
-- lib/llm/gemini.ts, lib/llm/groq.ts, lib/llm/router.ts: same logic as nileshai's lib/gemini.ts, lib/groq.ts and lib/llmRouter.ts. Gemini model "gemini-3.6-flash" (2.5 Flash returns 404 for new keys), temperature 0.2. Groq model "openai/gpt-oss-120b" as the fallback when Gemini returns a rate-limit error (429 / RESOURCE_EXHAUSTED). No "fast" mode.
+- lib/llm/gemini.ts, lib/llm/groq.ts, lib/llm/router.ts: same logic as nileshai's lib/gemini.ts, lib/groq.ts and lib/llmRouter.ts. Gemini model "gemini-3.6-flash" (2.5 Flash returns 404 for new keys), temperature 0.2. Groq model "openai/gpt-oss-120b" as the fallback when Gemini returns a rate-limit error (429 / RESOURCE_EXHAUSTED) or is overloaded (500/502/503/504). No "fast" mode.
 - lib/knowledge.ts: load the 10 files listed in CLAUDE.md section 5, in that order, each under a "## <file name>" heading, joined with "---". Cache in production only. A missing file is skipped with a console.warn, never a crash.
 - lib/systemPrompt.ts: export buildSystemPrompt(knowledge: string, lang: "de" | "en") that returns the system prompt in section 5 of build-plan.md (I'll paste it below), with {{KNOWLEDGE}}, {{TODAY}} (Europe/Berlin date with weekday, via Intl.DateTimeFormat) and {{UI_LANG}} filled in.
 - lib/answer.ts: export answerQuestion({ messages, lang }) that loads the knowledge, builds the system prompt and calls the router. Returns the reply text. The route and the eval script both use this function.
