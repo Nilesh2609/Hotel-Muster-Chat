@@ -183,7 +183,7 @@ evals/questions.json
 
 - [ ] 0. Knowledge base checked with the hotel manager (manual)
 - [x] 1. Initialize + deploy (live: https://rennschuh-chat.vercel.app)
-- [ ] 2. Knowledge base loader, LLM router, `/api/chat`
+- [x] 2. Knowledge base loader, LLM router, `/api/chat`
 - [ ] 3. Chat UI (DE/EN, suggested questions, contact bar)
 - [ ] 4. Guardrails + eval script (20 questions)
 - [ ] 5. Demo polish (optional)
