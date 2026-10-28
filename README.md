@@ -35,3 +35,7 @@ Everything the bot knows about the hotel is in `content/*.md` (one file per topi
 - Keep the "Source: … collected <date>" line at the top of each file up to date.
 
 See `CLAUDE.md` for the project rules and roadmap, and `build-plan.md` for the build steps and test questions.
+
+## Troubleshooting
+
+- **Chat answers "something went wrong" and the Vercel log says `AI_LoadAPIKeyError`:** the live site can't see the API keys. Check both names in Vercel (Settings → Environment Variables), then rebuild. Vercel only reads new keys when it builds; pushing any commit to GitHub triggers a build.
