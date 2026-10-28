@@ -186,7 +186,7 @@ evals/questions.json
 - [x] 2. Knowledge base loader, LLM router, `/api/chat`
 - [x] 3. Chat UI (DE/EN, suggested questions, contact bar)
 - [x] 4. Guardrails + eval script (20 questions): 20/20 on 28.10.2026 (all answered by Groq; Gemini speed still to measure)
-- [ ] 5. Demo polish (optional)
+- [x] 5. Demo polish (optional): embed mode, New chat, link preview; Lighthouse mobile accessibility 100
 
 ## Decision log
 

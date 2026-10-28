@@ -26,7 +26,6 @@ export function LanguageToggle({
             type="button"
             lang={o.value}
             aria-pressed={active}
-            aria-label={o.name}
             onClick={() => onChange(o.value)}
             // Active state is shown by fill and bold weight, not by colour alone.
             className={
@@ -37,6 +36,8 @@ export function LanguageToggle({
             }
           >
             {o.short}
+            {/* Name contains the visible "DE"/"EN", so voice control ("tap DE") works too. */}
+            <span className="sr-only"> {o.name}</span>
           </button>
         );
       })}
