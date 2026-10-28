@@ -16,11 +16,12 @@ export const maxDuration = 60;
 const MAX_MESSAGES = 20;
 const MAX_CHARS = 1000;
 
-function jsonError(message: string, status: number, requestId?: string) {
-  return Response.json(
-    requestId ? { error: message, requestId } : { error: message },
-    { status },
-  );
+function jsonError(
+  message: string,
+  status: number,
+  extra?: { requestId: string; errorType: string },
+) {
+  return Response.json({ error: message, ...extra }, { status });
 }
 
 function textLength(message: UIMessage): number {
@@ -79,7 +80,8 @@ export async function POST(req: Request) {
     const name = cause instanceof Error ? cause.name : "UnknownError";
     const status = APICallError.isInstance(cause) ? ` (status ${cause.statusCode})` : "";
     console.error(`[chat] request ${requestId} failed: ${name}${status}`);
-    return jsonError(t.server, 500, requestId);
+    // The error type (e.g. "AI_LoadAPIKeyError") holds no secrets or chat text and makes failures easy to report.
+    return jsonError(t.server, 500, { requestId, errorType: `${name}${status}` });
   }
 
   // Same stream shape as nileshai, so useChat on the page can read it.
