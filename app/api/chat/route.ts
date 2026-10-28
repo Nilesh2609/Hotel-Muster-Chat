@@ -72,9 +72,13 @@ export async function POST(req: Request) {
 
   let answer: string;
   let answeredBy: string;
+  let fallbackReason: string | undefined;
   try {
     const modelMessages = await convertToModelMessages(messages);
-    ({ text: answer, answeredBy } = await answerQuestion({ messages: modelMessages, lang }));
+    ({ text: answer, answeredBy, fallbackReason } = await answerQuestion({
+      messages: modelMessages,
+      lang,
+    }));
   } catch (err) {
     // Error type and HTTP status only: enough to diagnose, never any chat text.
     const cause = RetryError.isInstance(err) ? err.lastError : err;
@@ -87,8 +91,11 @@ export async function POST(req: Request) {
 
   // Same stream shape as nileshai, so useChat on the page can read it.
   return createUIMessageStreamResponse({
-    // Which model answered (gemini or groq), for the eval and debugging. Not shown to guests.
-    headers: { "x-answered-by": answeredBy },
+    // Which model answered (and why Gemini was skipped), for the eval and debugging. Not shown to guests.
+    headers: {
+      "x-answered-by": answeredBy,
+      ...(fallbackReason ? { "x-fallback-reason": `gemini ${fallbackReason}` } : {}),
+    },
     stream: createUIMessageStream({
       originalMessages: messages,
       execute: ({ writer }) => {

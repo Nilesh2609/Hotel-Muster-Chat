@@ -41,7 +41,17 @@ function shouldFallBack(err: unknown): boolean {
   );
 }
 
-export type Reply = { text: string; answeredBy: "gemini" | "groq" };
+export type Reply = {
+  text: string;
+  answeredBy: "gemini" | "groq";
+  /** Why Gemini was skipped, e.g. "429" or "503" (only set when Groq answered). */
+  fallbackReason?: string;
+};
+
+function errorStatus(err: unknown): string {
+  const cause = RetryError.isInstance(err) ? err.lastError : err;
+  return APICallError.isInstance(cause) ? String(cause.statusCode ?? "unknown") : "unknown";
+}
 
 /** Gemini first; Groq when Gemini is rate-limited or overloaded. */
 export async function generateReply(input: {
@@ -54,7 +64,7 @@ export async function generateReply(input: {
   } catch (err) {
     if (shouldFallBack(err)) {
       const text = await callGroqWithMessages(input.system, input.messages);
-      return { text, answeredBy: "groq" };
+      return { text, answeredBy: "groq", fallbackReason: errorStatus(err) };
     }
     throw err;
   }
