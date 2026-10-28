@@ -3,7 +3,8 @@ import { google } from "@ai-sdk/google";
 import { generateText, type ModelMessage } from "ai";
 
 // One place to change if Google retires this model.
-export const GEMINI_MODEL = "gemini-2.5-flash" as const;
+// gemini-2.5-flash returns 404 for new API keys (Oct 2026); see CLAUDE.md decision log.
+export const GEMINI_MODEL = "gemini-3.6-flash" as const;
 
 export async function callGeminiWithMessages(
   system: string,
@@ -17,8 +18,8 @@ export async function callGeminiWithMessages(
     // No silent retries: on a rate limit we want to hand over to Groq at once.
     maxRetries: 0,
     providerOptions: {
-      // Short FAQ answers don't need "thinking"; turning it off keeps replies fast.
-      google: { thinkingConfig: { thinkingBudget: 0 } },
+      // Short FAQ answers need little "thinking"; a low level keeps replies fast.
+      google: { thinkingConfig: { thinkingLevel: "low" } },
     },
   });
 
