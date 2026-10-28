@@ -185,7 +185,7 @@ evals/questions.json
 - [x] 1. Initialize + deploy (live: https://rennschuh-chat.vercel.app)
 - [x] 2. Knowledge base loader, LLM router, `/api/chat`
 - [x] 3. Chat UI (DE/EN, suggested questions, contact bar)
-- [ ] 4. Guardrails + eval script (20 questions)
+- [x] 4. Guardrails + eval script (20 questions): 20/20 on 28.10.2026 (all answered by Groq; Gemini speed still to measure)
 - [ ] 5. Demo polish (optional)
 
 ## Decision log
