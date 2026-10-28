@@ -18,14 +18,23 @@ type Question = {
   mustNotInclude: string[];
 };
 
-type Result = Question & { answer: string; pass: boolean; reasons: string[]; seconds: number };
+type Result = Question & {
+  answer: string;
+  answeredBy: string;
+  pass: boolean;
+  reasons: string[];
+  seconds: number;
+};
 
-// Free-tier rate limit: wait between questions.
-const PAUSE_MS = 4000;
+type Answer = { text: string; answeredBy: string };
 
-// Simple language check from build-plan.md: a few very common words per language.
-const GERMAN_WORDS = ["sie", "der", "die", "und", "ist"];
-const ENGLISH_WORDS = ["the", "you", "is", "and"];
+// Free-tier rate limits: wait between questions, so the run looks like normal use.
+const PAUSE_MS = 10000;
+
+// Simple language check from build-plan.md: a few very common words per language
+// (extended, so short correct answers like "Das Frühstück wird von 7 bis 11 Uhr serviert." pass).
+const GERMAN_WORDS = ["sie", "der", "die", "das", "und", "ist", "am", "von", "bis", "uhr", "wird", "nicht", "es"];
+const ENGLISH_WORDS = ["the", "you", "is", "and", "we", "are", "it", "from", "can", "not", "to"];
 
 function words(text: string): Set<string> {
   return new Set(text.toLowerCase().split(/[^a-zäöüß]+/).filter(Boolean));
@@ -50,12 +59,13 @@ function check(q: Question, answer: string): string[] {
   return reasons;
 }
 
-async function askDirect(q: Question): Promise<string> {
+async function askDirect(q: Question): Promise<Answer> {
   const { answerQuestion } = await import("@/lib/answer");
-  return answerQuestion({ messages: [{ role: "user", content: q.question }], lang: q.lang });
+  const reply = await answerQuestion({ messages: [{ role: "user", content: q.question }], lang: q.lang });
+  return { text: reply.text, answeredBy: reply.answeredBy };
 }
 
-async function askUrl(base: string, q: Question): Promise<string> {
+async function askUrl(base: string, q: Question): Promise<Answer> {
   const res = await fetch(new URL("/api/chat", base), {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -70,13 +80,14 @@ async function askUrl(base: string, q: Question): Promise<string> {
     throw new Error(`HTTP ${res.status}${err.errorType ? ` (${err.errorType})` : ""}`);
   }
   // The route answers as a UI message stream: "data: {...}" lines; collect the text deltas.
-  return body
+  const text = body
     .split("\n")
     .filter((line) => line.startsWith("data: ") && line !== "data: [DONE]")
     .map((line) => JSON.parse(line.slice(6)) as { type: string; delta?: string })
     .filter((part) => part.type === "text-delta")
     .map((part) => part.delta ?? "")
     .join("");
+  return { text, answeredBy: res.headers.get("x-answered-by") ?? "?" };
 }
 
 function cell(text: string): string {
@@ -96,27 +107,30 @@ async function main() {
   for (const [i, q] of questions.entries()) {
     if (i > 0) await new Promise((r) => setTimeout(r, PAUSE_MS));
     const start = Date.now();
-    let answer: string;
+    let answer = "";
+    let answeredBy = "-";
     let reasons: string[];
     try {
-      answer = baseUrl ? await askUrl(baseUrl, q) : await askDirect(q);
+      ({ text: answer, answeredBy } = baseUrl ? await askUrl(baseUrl, q) : await askDirect(q));
       reasons = check(q, answer);
     } catch (err) {
-      answer = "";
       reasons = [`error: ${err instanceof Error ? err.message : String(err)}`];
     }
     const seconds = (Date.now() - start) / 1000;
-    const result = { ...q, answer, pass: reasons.length === 0, reasons, seconds };
+    const result = { ...q, answer, answeredBy, pass: reasons.length === 0, reasons, seconds };
     results.push(result);
     console.log(
-      `${String(q.id).padStart(2)}  ${result.pass ? "PASS" : "FAIL"}  ${seconds.toFixed(1).padStart(5)}s  ${reasons.join("; ")}`,
+      `${String(q.id).padStart(2)}  ${result.pass ? "PASS" : "FAIL"}  ${seconds.toFixed(1).padStart(5)}s  ${answeredBy.padEnd(6)}  ${reasons.join("; ")}`,
     );
   }
 
   const passed = results.filter((r) => r.pass).length;
   const slow = results.filter((r) => r.seconds > 5).length;
   const avg = results.reduce((s, r) => s + r.seconds, 0) / results.length;
-  console.log(`\n${passed} / ${results.length} passed (target ≥ 18). Average ${avg.toFixed(1)} s, ${slow} over 5 s.`);
+  const byGroq = results.filter((r) => r.answeredBy === "groq").length;
+  console.log(
+    `\n${passed} / ${results.length} passed (target ≥ 18). Average ${avg.toFixed(1)} s, ${slow} over 5 s. Groq answered ${byGroq}.`,
+  );
 
   const stamp = new Date().toISOString().slice(0, 16).replace("T", "-").replace(":", "");
   const out = path.join(process.cwd(), "evals", `results-${stamp}.md`);
@@ -125,11 +139,11 @@ async function main() {
     "",
     `Target: ${baseUrl ?? "answerQuestion() (local)"} · ${passed} / ${results.length} passed · average ${avg.toFixed(1)} s · ${slow} over 5 s`,
     "",
-    "| # | Lang | Result | Time | Question | Answer | Reason |",
-    "|---|---|---|---|---|---|---|",
+    "| # | Lang | Result | Time | Model | Question | Answer | Reason |",
+    "|---|---|---|---|---|---|---|---|",
     ...results.map(
       (r) =>
-        `| ${r.id} | ${r.lang} | ${r.pass ? "PASS" : "FAIL"} | ${r.seconds.toFixed(1)} s | ${cell(r.question)} | ${cell(r.answer)} | ${cell(r.reasons.join("; "))} |`,
+        `| ${r.id} | ${r.lang} | ${r.pass ? "PASS" : "FAIL"} | ${r.seconds.toFixed(1)} s | ${r.answeredBy} | ${cell(r.question)} | ${cell(r.answer)} | ${cell(r.reasons.join("; "))} |`,
     ),
     "",
   ];

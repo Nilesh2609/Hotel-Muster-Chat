@@ -41,16 +41,20 @@ function shouldFallBack(err: unknown): boolean {
   );
 }
 
+export type Reply = { text: string; answeredBy: "gemini" | "groq" };
+
 /** Gemini first; Groq when Gemini is rate-limited or overloaded. */
 export async function generateReply(input: {
   system: string;
   messages: ModelMessage[];
-}): Promise<string> {
+}): Promise<Reply> {
   try {
-    return await callGeminiWithMessages(input.system, input.messages);
+    const text = await callGeminiWithMessages(input.system, input.messages);
+    return { text, answeredBy: "gemini" };
   } catch (err) {
     if (shouldFallBack(err)) {
-      return await callGroqWithMessages(input.system, input.messages);
+      const text = await callGroqWithMessages(input.system, input.messages);
+      return { text, answeredBy: "groq" };
     }
     throw err;
   }
