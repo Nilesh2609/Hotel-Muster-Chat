@@ -1,20 +1,7 @@
 "use client";
 
-import { Bus, Car, Clock, Coffee, Dog, Waves, type LucideIcon } from "lucide-react";
-import { Shapes } from "@/components/Shapes";
+import { ArrowRight } from "lucide-react";
 import type { SuggestionIcon } from "@/lib/copy";
-
-const ICONS: Record<SuggestionIcon, LucideIcon> = {
-  clock: Clock,
-  coffee: Coffee,
-  car: Car,
-  dog: Dog,
-  waves: Waves,
-  bus: Bus,
-};
-
-// Icon tiles cycle through red, yellow and blue (icon colour chosen for contrast on each).
-const TILES = ["bg-primary text-primary-foreground", "bg-bh-yellow text-foreground", "bg-bh-blue text-white"];
 
 export function SuggestedQuestions({
   label,
@@ -28,31 +15,29 @@ export function SuggestedQuestions({
   disabled?: boolean;
 }) {
   return (
-    // Indented to line up with the assistant's bubble (avatar width + gap).
-    <section aria-label={label} className="pl-10">
-      <h2 className="mb-2 flex items-center gap-2 text-xs font-bold tracking-[0.15em] text-foreground uppercase">
-        <Shapes />
-        {label}
-      </h2>
-      <ul className="flex flex-wrap gap-2">
-        {suggestions.map((s, i) => {
-          const Icon = ICONS[s.icon];
-          return (
-            <li key={s.label}>
-              <button
-                type="button"
-                disabled={disabled}
-                onClick={() => onPick(s.question)}
-                className="flex min-h-11 items-stretch border-2 border-foreground bg-card text-sm font-medium text-foreground outline-none transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_var(--foreground)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 disabled:opacity-50 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-              >
-                <span aria-hidden="true" className={`grid w-10 place-items-center border-r-2 border-foreground ${TILES[i % 3]}`}>
-                  <Icon className="size-4" />
-                </span>
-                <span className="flex items-center px-3">{s.label}</span>
-              </button>
-            </li>
-          );
-        })}
+    <section aria-label={label}>
+      <h2 className="mb-2 font-mono text-xs tracking-wider text-muted-foreground uppercase">{label}</h2>
+      {/* A plain index table: 1px rules between cells (gap-px over the border colour). */}
+      <ul className="grid grid-cols-1 gap-px border border-border bg-border min-[420px]:grid-cols-2">
+        {suggestions.map((s, i) => (
+          <li key={s.label} className="bg-card">
+            <button
+              type="button"
+              disabled={disabled}
+              onClick={() => onPick(s.question)}
+              className="group flex min-h-11 w-full items-center gap-3 px-3 py-2.5 text-left text-sm font-medium text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:opacity-50"
+            >
+              <span aria-hidden="true" className="font-mono text-xs text-muted-foreground">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="flex-1">{s.label}</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary motion-reduce:transition-none"
+              />
+            </button>
+          </li>
+        ))}
       </ul>
     </section>
   );

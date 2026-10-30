@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Monogram } from "@/components/Monogram";
 
 // Safe Markdown for assistant replies: **bold**, lists and links only.
 // Everything is rendered as React text nodes, so raw HTML in a reply is never executed.
@@ -20,7 +19,7 @@ function linkProps(href: string) {
 }
 
 const linkClass =
-  "font-semibold text-primary underline decoration-2 underline-offset-2 break-words outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+  "font-medium text-primary underline underline-offset-2 break-words outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 function renderInline(text: string, keyPrefix: string, newTabLabel: string): ReactNode[] {
   const nodes: ReactNode[] = [];
@@ -132,20 +131,21 @@ export function MessageBubble({
   return (
     <div
       className={
-        "flex items-end gap-2 animate-in fade-in slide-in-from-bottom-1 duration-300 motion-reduce:animate-none " +
-        (isUser ? "justify-end" : "justify-start")
+        "flex flex-col gap-1 animate-in fade-in duration-200 motion-reduce:animate-none " +
+        (isUser ? "items-end" : "items-start")
       }
     >
-      {!isUser && <Monogram size="sm" />}
+      {/* Visible speaker label in small mono caps: who said what never depends on side or colour. */}
+      <span className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
+        {speakerLabel}
+      </span>
       <div
         className={
           isUser
-            ? "max-w-[85%] border-2 border-foreground bg-primary px-4 py-3 text-base text-primary-foreground shadow-[4px_4px_0_0_var(--bh-yellow)]"
-            : "max-w-[85%] space-y-2 border-2 border-foreground bg-card px-4 py-3 text-base leading-relaxed text-card-foreground shadow-[4px_4px_0_0_var(--bh-blue)]"
+            ? "max-w-[85%] bg-foreground px-4 py-3 text-base text-background"
+            : "max-w-[92%] space-y-2 border border-border border-l-2 border-l-primary bg-card px-4 py-3 text-base leading-relaxed text-card-foreground"
         }
       >
-        {/* Speaker name for screen readers; sighted users see it from side, avatar and colour. */}
-        <span className="sr-only">{speakerLabel}: </span>
         {isUser ? (
           <p className="whitespace-pre-wrap break-words">{text}</p>
         ) : (

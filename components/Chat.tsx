@@ -2,10 +2,9 @@
 
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
-import { ArrowUp, RotateCcw, Square } from "lucide-react";
+import { ArrowRight, RotateCcw, Square } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { MessageBubble, renderReply } from "@/components/MessageBubble";
-import { Monogram } from "@/components/Monogram";
 import { SuggestedQuestions } from "@/components/SuggestedQuestions";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -16,11 +15,6 @@ const MAX_CHARS = 1000;
 const MAX_MESSAGES = 20;
 // Show the character counter only when the guest gets close to the limit.
 const COUNTER_FROM = 800;
-const TYPING_SHAPES = [
-  "rounded-full bg-primary",
-  "bg-bh-yellow",
-  "bg-bh-blue [clip-path:polygon(50%_0,100%_100%,0_100%)]",
-];
 
 function messageText(message: UIMessage): string {
   return message.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
@@ -102,7 +96,7 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
       <div
         ref={listRef}
         onScroll={onScroll}
-        className={`min-h-0 flex-1 space-y-4 overflow-y-auto ${compact ? "px-3 py-3" : "px-4 py-5"}`}
+        className={`min-h-0 flex-1 space-y-5 overflow-y-auto ${compact ? "px-3 py-3" : "px-4 py-5"}`}
       >
         {/* Static welcome, shown in the current language and never sent to the model. */}
         <MessageBubble role="assistant" text={t.welcome} speakerLabel={t.assistant} newTabLabel={t.newTab} />
@@ -117,7 +111,7 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
         )}
 
         {/* Polite live region: screen readers hear new answers without losing their place. */}
-        <div aria-live="polite" className="space-y-4">
+        <div aria-live="polite" className="space-y-5">
           {messages.map((m) => (
             <MessageBubble
               key={m.id}
@@ -129,30 +123,20 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
           ))}
 
           {status === "submitted" && (
-            <div className="flex items-end gap-2">
-              <Monogram size="sm" />
-              <div className="flex items-center gap-1.5 border-2 border-foreground bg-card px-4 py-4 shadow-[4px_4px_0_0_var(--bh-blue)]">
-                <span className="sr-only">{t.typing}</span>
-                {/* Typing dots as the three Bauhaus shapes: circle, square, triangle. */}
-                {TYPING_SHAPES.map((shape, i) => (
-                  <span
-                    key={i}
-                    aria-hidden="true"
-                    className={`size-2.5 animate-bounce motion-reduce:animate-none ${shape}`}
-                    style={{ animationDelay: `${i * 150}ms` }}
-                  />
-                ))}
-              </div>
-            </div>
+            // Plain status line with a blinking block cursor, like a terminal.
+            <p className="flex items-center gap-2 font-mono text-xs tracking-wider text-muted-foreground uppercase">
+              <span aria-hidden="true" className="h-3.5 w-2 animate-pulse bg-primary motion-reduce:animate-none" />
+              {t.typing}
+            </p>
           )}
         </div>
 
         {error && (
-          <div role="alert" className="space-y-2 border-2 border-destructive bg-card px-4 py-3 text-base">
+          <div role="alert" className="space-y-2 border border-destructive border-l-4 bg-card px-4 py-3 text-base">
             {renderReply(t.error, t.newTab)}
             <Button
               variant="outline"
-              className="h-11 border-2 border-foreground px-4 text-sm font-semibold"
+              className="h-11 border-foreground px-4 text-sm"
               onClick={() => {
                 atBottomRef.current = true;
                 void regenerate({ body: { lang } });
@@ -168,8 +152,8 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
           <div className="flex justify-center">
             <Button
               type="button"
-              variant="ghost"
-              className="h-11 px-4 text-xs font-bold tracking-[0.15em] text-foreground uppercase hover:bg-secondary"
+              variant="outline"
+              className="h-11 border-border bg-card px-4 font-mono text-xs tracking-wider uppercase hover:bg-secondary"
               onClick={newChat}
             >
               <RotateCcw aria-hidden="true" />
@@ -180,7 +164,7 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
       </div>
 
       <form
-        className={`border-t-2 border-foreground bg-card ${compact ? "px-3 pt-2" : "px-4 pt-3"}`}
+        className={`border-t border-foreground bg-card ${compact ? "px-3 pt-2" : "px-4 pt-3"}`}
         onSubmit={(e) => {
           e.preventDefault();
           send(draft);
@@ -189,8 +173,8 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
         <label htmlFor="question" className="sr-only">
           {t.inputLabel}
         </label>
-        {/* One rounded field holds the text and the round send button; the focus ring sits on the field. */}
-        <div className="flex items-end gap-2 border-2 border-foreground bg-background p-1.5 pl-4 focus-within:ring-3 focus-within:ring-ring/50 focus-within:ring-offset-2">
+        {/* One field holds the text and the send button; the focus ring sits on the field. */}
+        <div className="flex items-end gap-2 border border-foreground bg-background p-1 pl-3 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
           <Textarea
             id="question"
             ref={inputRef}
@@ -205,19 +189,19 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
             className="max-h-40 min-h-11 flex-1 resize-none rounded-none border-0 bg-transparent px-0 py-2.5 text-base shadow-none focus-visible:ring-0 disabled:bg-transparent md:text-base"
           />
           {busy ? (
-            <Button type="button" variant="outline" className="size-11 shrink-0 rounded-full border-2 border-foreground" onClick={() => stop()}>
+            <Button type="button" variant="outline" className="size-11 shrink-0 border-foreground" onClick={() => stop()}>
               <Square aria-hidden="true" className="fill-current" />
               <span className="sr-only">{t.stop}</span>
             </Button>
           ) : (
-            <Button type="submit" className="size-11 shrink-0 rounded-full" disabled={!draft.trim()}>
-              <ArrowUp aria-hidden="true" className="size-5" />
+            <Button type="submit" className="size-11 shrink-0" disabled={!draft.trim()}>
+              <ArrowRight aria-hidden="true" className="size-5" />
               <span className="sr-only">{t.send}</span>
             </Button>
           )}
         </div>
         {draft.length >= COUNTER_FROM && (
-          <p id="char-count" className="mt-1 text-right text-sm text-muted-foreground" aria-live="polite">
+          <p id="char-count" className="mt-1 text-right font-mono text-xs text-muted-foreground" aria-live="polite">
             {t.charCount(draft.length, MAX_CHARS)}
           </p>
         )}

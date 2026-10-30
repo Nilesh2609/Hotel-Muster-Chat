@@ -39,8 +39,6 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --color-bh-blue: var(--bh-blue);
-  --color-bh-yellow: var(--bh-yellow);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -51,27 +49,25 @@
 }
 
 :root {
-  /* Bauhaus palette: paper, ink, and red–yellow–blue. The red is the hotel's brand red (rennschuh.de). */
-  --background: #f3eee4;
-  --foreground: #1c1b19;
-  --card: #fffdf8;
-  --card-foreground: #1c1b19;
-  --popover: #fffdf8;
-  --popover-foreground: #1c1b19;
+  /* Utilitarian palette: paper and ink, muted greys, one accent = the hotel's brand red (rennschuh.de). */
+  --background: #f1f0ec;
+  --foreground: #141414;
+  --card: #fbfaf8;
+  --card-foreground: #141414;
+  --popover: #fbfaf8;
+  --popover-foreground: #141414;
   --primary: #730c03;
   --primary-foreground: #ffffff;
-  --secondary: #ebe4d6;
-  --secondary-foreground: #1c1b19;
-  --muted: #ebe4d6;
-  --muted-foreground: #4a4740;
-  --accent: #f2b705;
-  --accent-foreground: #1c1b19;
-  --bh-blue: #1d4e89;
-  --bh-yellow: #f2b705;
+  --secondary: #e6e4de;
+  --secondary-foreground: #141414;
+  --muted: #e6e4de;
+  --muted-foreground: #55534e;
+  --accent: #e6e4de;
+  --accent-foreground: #141414;
   --destructive: #b42318;
-  --border: #1c1b19;
-  --input: #1c1b19;
-  --ring: #1d4e89;
+  --border: #c9c6be;
+  --input: #141414;
+  --ring: #141414;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -131,16 +127,5 @@
   }
   html {
     @apply font-sans;
-  }
-}
-
-/* Desktop backdrop: paper with a faint construction grid, like a Bauhaus poster draft. */
-@layer components {
-  .page-backdrop {
-    background-color: var(--background);
-    background-image:
-      linear-gradient(to right, rgb(28 27 25 / 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(28 27 25 / 0.06) 1px, transparent 1px);
-    background-size: 48px 48px;
   }
 }

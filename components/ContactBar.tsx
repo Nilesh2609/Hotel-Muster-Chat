@@ -2,14 +2,15 @@ import { CalendarCheck, Mail, Phone } from "lucide-react";
 import { contact, type Copy } from "@/lib/copy";
 
 const base =
-  "flex min-h-11 flex-1 items-center justify-center gap-1.5 border-2 border-foreground px-2 text-sm font-semibold outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2";
-// Call and email are quiet; "Book online" is the main action, so it gets the filled style.
+  "flex min-h-11 flex-1 items-center justify-center gap-1.5 px-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+// Call and email are plain cells; "Book online" is the main action, so it gets the brand red.
 const quiet = `${base} bg-card text-foreground hover:bg-secondary`;
 const main = `${base} bg-primary text-primary-foreground hover:bg-primary/90`;
 
 export function ContactBar({ t }: { t: Copy }) {
   return (
-    <nav aria-label={t.contact.label} className="flex gap-2">
+    // Three equal cells divided by 1px rules.
+    <nav aria-label={t.contact.label} className="flex gap-px border border-foreground bg-foreground">
       <a className={quiet} href={contact.phoneHref}>
         <Phone aria-hidden="true" className="size-4" />
         {t.contact.call}
