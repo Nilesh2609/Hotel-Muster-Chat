@@ -17,7 +17,7 @@ export function LanguageToggle({
   label: string;
 }) {
   return (
-    <div role="group" aria-label={label} className="flex rounded-lg border border-border p-0.5">
+    <div role="group" aria-label={label} className="flex shrink-0 rounded-full border border-border bg-muted p-0.5">
       {OPTIONS.map((o) => {
         const active = o.value === lang;
         return (
@@ -29,10 +29,10 @@ export function LanguageToggle({
             onClick={() => onChange(o.value)}
             // Active state is shown by fill and bold weight, not by colour alone.
             className={
-              "min-h-11 min-w-11 rounded-md px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 " +
+              "min-h-11 min-w-11 rounded-full px-3 text-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 " +
               (active
-                ? "bg-primary font-bold text-primary-foreground"
-                : "font-medium text-foreground hover:bg-muted")
+                ? "bg-primary font-bold text-primary-foreground shadow-sm"
+                : "font-medium text-foreground hover:bg-card")
             }
           >
             {o.short}

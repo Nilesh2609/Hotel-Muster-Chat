@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { Chat } from "@/components/Chat";
 import { ContactBar } from "@/components/ContactBar";
 import { LanguageToggle } from "@/components/LanguageToggle";
+import { Monogram } from "@/components/Monogram";
 import { copy, type Lang } from "@/lib/copy";
 
 // Browser language is read on the client only: the server always renders German,
@@ -33,25 +34,38 @@ export default function Home() {
   }, [lang]);
 
   return (
-    <div className={`flex h-dvh justify-center ${embed ? "bg-background" : "bg-muted"}`}>
-      <main className="flex h-full w-full max-w-[640px] flex-col bg-background">
+    <div className={`flex h-dvh justify-center ${embed ? "bg-background" : "page-backdrop md:p-6"}`}>
+      <main
+        className={`flex h-full w-full max-w-[680px] flex-col overflow-hidden bg-background ${
+          embed ? "" : "md:rounded-3xl md:border md:border-border md:shadow-2xl md:shadow-primary/10"
+        }`}
+      >
         {embed ? (
           // No visible header in embed mode; the page still needs one heading for screen readers.
           <h1 className="sr-only">{t.title}</h1>
         ) : (
-          <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-2">
-            <h1 className="text-lg font-semibold">{t.title}</h1>
+          <header className="relative flex items-center gap-3 border-b border-border bg-card px-4 py-3">
+            <Monogram />
+            <div className="min-w-0 flex-1">
+              <h1 className="truncate font-heading text-xl leading-tight font-semibold">{t.title}</h1>
+              <p className="truncate text-sm text-muted-foreground">{t.subtitle}</p>
+            </div>
             <LanguageToggle lang={lang} onChange={setChosen} label={t.languageLabel} />
+            {/* Thin brass line: a small nod to the hotel's classic style. */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-accent to-transparent"
+            />
           </header>
         )}
 
         <Chat lang={lang} t={t} compact={embed} />
 
         <footer
-          className={`space-y-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] ${embed ? "px-3 pt-2" : "px-4 pt-2"}`}
+          className={`space-y-2 bg-card pb-[max(0.75rem,env(safe-area-inset-bottom))] ${embed ? "px-3 pt-2" : "px-4 pt-2"}`}
         >
           <ContactBar t={t} />
-          <p className="text-xs text-muted-foreground">{t.footerNote}</p>
+          <p className="text-center text-xs text-muted-foreground">{t.footerNote}</p>
         </footer>
       </main>
     </div>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Monogram } from "@/components/Monogram";
 
 // Safe Markdown for assistant replies: **bold**, lists and links only.
 // Everything is rendered as React text nodes, so raw HTML in a reply is never executed.
@@ -129,15 +130,21 @@ export function MessageBubble({
 }) {
   const isUser = role === "user";
   return (
-    <div className={isUser ? "flex justify-end" : "flex justify-start"}>
+    <div
+      className={
+        "flex items-end gap-2 animate-in fade-in slide-in-from-bottom-1 duration-300 motion-reduce:animate-none " +
+        (isUser ? "justify-end" : "justify-start")
+      }
+    >
+      {!isUser && <Monogram size="sm" />}
       <div
         className={
           isUser
-            ? "max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-4 py-3 text-base text-primary-foreground"
-            : "max-w-[85%] space-y-2 rounded-2xl rounded-bl-sm bg-muted px-4 py-3 text-base text-foreground"
+            ? "max-w-[85%] rounded-2xl rounded-br-md bg-primary px-4 py-3 text-base text-primary-foreground shadow-sm"
+            : "max-w-[85%] space-y-2 rounded-2xl rounded-bl-md border border-border bg-card px-4 py-3 text-base leading-relaxed text-card-foreground shadow-sm"
         }
       >
-        {/* Speaker name for screen readers; sighted users see it from side and colour. */}
+        {/* Speaker name for screen readers; sighted users see it from side, avatar and colour. */}
         <span className="sr-only">{speakerLabel}: </span>
         {isUser ? (
           <p className="whitespace-pre-wrap break-words">{text}</p>

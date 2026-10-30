@@ -2,9 +2,10 @@
 
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
-import { RotateCcw } from "lucide-react";
+import { ArrowUp, RotateCcw, Square } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { MessageBubble, renderReply } from "@/components/MessageBubble";
+import { Monogram } from "@/components/Monogram";
 import { SuggestedQuestions } from "@/components/SuggestedQuestions";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -96,7 +97,7 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
       <div
         ref={listRef}
         onScroll={onScroll}
-        className={`min-h-0 flex-1 space-y-3 overflow-y-auto ${compact ? "px-3 py-3" : "px-4 py-4"}`}
+        className={`min-h-0 flex-1 space-y-4 overflow-y-auto ${compact ? "px-3 py-3" : "px-4 py-5"}`}
       >
         {/* Static welcome, shown in the current language and never sent to the model. */}
         <MessageBubble role="assistant" text={t.welcome} speakerLabel={t.assistant} newTabLabel={t.newTab} />
@@ -111,7 +112,7 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
         )}
 
         {/* Polite live region: screen readers hear new answers without losing their place. */}
-        <div aria-live="polite" className="space-y-3">
+        <div aria-live="polite" className="space-y-4">
           {messages.map((m) => (
             <MessageBubble
               key={m.id}
@@ -123,14 +124,15 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
           ))}
 
           {status === "submitted" && (
-            <div className="flex justify-start">
-              <div className="flex items-center gap-1 rounded-2xl rounded-bl-sm bg-muted px-4 py-4">
+            <div className="flex items-end gap-2">
+              <Monogram size="sm" />
+              <div className="flex items-center gap-1 rounded-2xl rounded-bl-md border border-border bg-card px-4 py-4 shadow-sm">
                 <span className="sr-only">{t.typing}</span>
                 {[0, 1, 2].map((i) => (
                   <span
                     key={i}
                     aria-hidden="true"
-                    className="size-2 animate-bounce rounded-full bg-muted-foreground motion-reduce:animate-none"
+                    className="size-2 animate-bounce rounded-full bg-primary/60 motion-reduce:animate-none"
                     style={{ animationDelay: `${i * 150}ms` }}
                   />
                 ))}
@@ -140,11 +142,11 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
         </div>
 
         {error && (
-          <div role="alert" className="space-y-2 rounded-lg border border-destructive/40 bg-destructive/5 px-4 py-3 text-base">
+          <div role="alert" className="space-y-2 rounded-2xl border border-destructive/40 bg-destructive/5 px-4 py-3 text-base">
             {renderReply(t.error, t.newTab)}
             <Button
               variant="outline"
-              className="h-11 px-4 text-sm"
+              className="h-11 rounded-full px-4 text-sm"
               onClick={() => {
                 atBottomRef.current = true;
                 void regenerate({ body: { lang } });
@@ -154,27 +156,35 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
             </Button>
           </div>
         )}
-      </div>
 
-      <form
-        className={`border-t border-border ${compact ? "px-3 pt-2" : "px-4 pt-3"}`}
-        onSubmit={(e) => {
-          e.preventDefault();
-          send(draft);
-        }}
-      >
+        {/* At the end of the conversation rather than above the input, so it takes no fixed space. */}
         {messages.length > 0 && (
-          <div className="mb-2 flex justify-end">
-            <Button type="button" variant="ghost" className="h-11 px-3 text-sm" onClick={newChat}>
+          <div className="flex justify-center">
+            <Button
+              type="button"
+              variant="ghost"
+              className="h-11 rounded-full px-4 text-sm text-muted-foreground hover:bg-primary/5"
+              onClick={newChat}
+            >
               <RotateCcw aria-hidden="true" />
               {t.newChat}
             </Button>
           </div>
         )}
+      </div>
+
+      <form
+        className={`border-t border-border bg-card ${compact ? "px-3 pt-2" : "px-4 pt-3"}`}
+        onSubmit={(e) => {
+          e.preventDefault();
+          send(draft);
+        }}
+      >
         <label htmlFor="question" className="sr-only">
           {t.inputLabel}
         </label>
-        <div className="flex items-end gap-2">
+        {/* One rounded field holds the text and the round send button; the focus ring sits on the field. */}
+        <div className="flex items-end gap-2 rounded-3xl border border-input bg-background p-1.5 pl-4 transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30">
           <Textarea
             id="question"
             ref={inputRef}
@@ -186,15 +196,17 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
             rows={1}
             placeholder={t.inputPlaceholder}
             aria-describedby={draft.length >= COUNTER_FROM ? "char-count" : undefined}
-            className="max-h-40 min-h-11 flex-1 resize-none text-base md:text-base"
+            className="max-h-40 min-h-11 flex-1 resize-none rounded-none border-0 bg-transparent px-0 py-2.5 text-base shadow-none focus-visible:ring-0 disabled:bg-transparent md:text-base"
           />
           {busy ? (
-            <Button type="button" variant="outline" className="h-11 px-4 text-base" onClick={() => stop()}>
-              {t.stop}
+            <Button type="button" variant="outline" className="size-11 shrink-0 rounded-full" onClick={() => stop()}>
+              <Square aria-hidden="true" className="fill-current" />
+              <span className="sr-only">{t.stop}</span>
             </Button>
           ) : (
-            <Button type="submit" className="h-11 px-4 text-base" disabled={!draft.trim()}>
-              {t.send}
+            <Button type="submit" className="size-11 shrink-0 rounded-full" disabled={!draft.trim()}>
+              <ArrowUp aria-hidden="true" className="size-5" />
+              <span className="sr-only">{t.send}</span>
             </Button>
           )}
         </div>

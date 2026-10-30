@@ -13,8 +13,12 @@ export const contact = {
 
 export type Lang = "de" | "en";
 
+// Icon names for the suggested questions (mapped to icons in SuggestedQuestions.tsx).
+export type SuggestionIcon = "clock" | "coffee" | "car" | "dog" | "waves" | "bus";
+
 export type Copy = {
   title: string;
+  subtitle: string;
   welcome: string;
   inputLabel: string;
   inputPlaceholder: string;
@@ -29,7 +33,7 @@ export type Copy = {
   assistant: string;
   languageLabel: string;
   suggestionsLabel: string;
-  suggestions: { label: string; question: string }[];
+  suggestions: { label: string; question: string; icon: SuggestionIcon }[];
   error: string;
   contact: {
     label: string;
@@ -54,6 +58,7 @@ const contactEn = `You can reach us at ${contact.phoneDisplay} or ${contact.emai
 export const copy: Record<Lang, Copy> = {
   de: {
     title: "Hotel Rennschuh",
+    subtitle: "Göttingen · KI-Assistent",
     welcome:
       "Willkommen im Hotel Rennschuh! Ich bin der KI-Assistent des Hotels. Sie können mir Fragen zu Zimmern, Frühstück, Anfahrt und mehr stellen – auf Deutsch oder Englisch.",
     inputLabel: "Ihre Frage",
@@ -70,12 +75,12 @@ export const copy: Record<Lang, Copy> = {
     languageLabel: "Sprache",
     suggestionsLabel: "Häufige Fragen",
     suggestions: [
-      { label: "Check-in-Zeiten", question: "Wann sind Check-in und Check-out?" },
-      { label: "Frühstück", question: "Wann gibt es Frühstück?" },
-      { label: "Parken", question: "Gibt es Parkplätze am Hotel?" },
-      { label: "Hund mitbringen", question: "Darf ich meinen Hund mitbringen?" },
-      { label: "Pool & Sauna", question: "Wann sind Pool und Sauna geöffnet?" },
-      { label: "Anfahrt mit Bus", question: "Wie komme ich mit dem Bus vom Bahnhof zum Hotel?" },
+      { label: "Check-in-Zeiten", question: "Wann sind Check-in und Check-out?", icon: "clock" },
+      { label: "Frühstück", question: "Wann gibt es Frühstück?", icon: "coffee" },
+      { label: "Parken", question: "Gibt es Parkplätze am Hotel?", icon: "car" },
+      { label: "Hund mitbringen", question: "Darf ich meinen Hund mitbringen?", icon: "dog" },
+      { label: "Pool & Sauna", question: "Wann sind Pool und Sauna geöffnet?", icon: "waves" },
+      { label: "Anfahrt mit Bus", question: "Wie komme ich mit dem Bus vom Bahnhof zum Hotel?", icon: "bus" },
     ],
     error: `Entschuldigung, da ist etwas schiefgelaufen. Bitte versuchen Sie es erneut oder kontaktieren Sie uns: ${contact.phoneDisplay} oder ${contact.email}.`,
     contact: {
@@ -96,6 +101,7 @@ export const copy: Record<Lang, Copy> = {
   },
   en: {
     title: "Hotel Rennschuh",
+    subtitle: "Göttingen · AI assistant",
     welcome:
       "Welcome to Hotel Rennschuh! I'm the hotel's AI assistant. Ask me about rooms, breakfast, getting here and more – in English or German.",
     inputLabel: "Your question",
@@ -112,12 +118,12 @@ export const copy: Record<Lang, Copy> = {
     languageLabel: "Language",
     suggestionsLabel: "Common questions",
     suggestions: [
-      { label: "Check-in times", question: "What are the check-in and check-out times?" },
-      { label: "Breakfast", question: "When is breakfast served?" },
-      { label: "Parking", question: "Is there parking at the hotel?" },
-      { label: "Bringing a dog", question: "Can I bring my dog?" },
-      { label: "Pool & sauna", question: "When are the pool and sauna open?" },
-      { label: "Bus from the station", question: "How do I get from the train station to the hotel by bus?" },
+      { label: "Check-in times", question: "What are the check-in and check-out times?", icon: "clock" },
+      { label: "Breakfast", question: "When is breakfast served?", icon: "coffee" },
+      { label: "Parking", question: "Is there parking at the hotel?", icon: "car" },
+      { label: "Bringing a dog", question: "Can I bring my dog?", icon: "dog" },
+      { label: "Pool & sauna", question: "When are the pool and sauna open?", icon: "waves" },
+      { label: "Bus from the station", question: "How do I get from the train station to the hotel by bus?", icon: "bus" },
     ],
     error: `Sorry, something went wrong. Please try again or contact us: ${contact.phoneDisplay} or ${contact.email}.`,
     contact: {
