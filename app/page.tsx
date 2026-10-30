@@ -51,7 +51,7 @@ export default function Home() {
               <p className="truncate text-sm text-muted-foreground">{t.subtitle}</p>
             </div>
             <LanguageToggle lang={lang} onChange={setChosen} label={t.languageLabel} />
-            {/* Thin brass line: a small nod to the hotel's classic style. */}
+            {/* Thin brand-red line under the header. */}
             <span
               aria-hidden="true"
               className="absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-accent to-transparent"

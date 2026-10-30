@@ -49,25 +49,26 @@
 }
 
 :root {
-  /* Warm, classic hotel palette: cream paper, forest green, brass details. */
-  --background: oklch(0.985 0.007 85);
-  --foreground: oklch(0.23 0.02 160);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.23 0.02 160);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.23 0.02 160);
-  --primary: oklch(0.4 0.07 165);
-  --primary-foreground: oklch(0.985 0.007 85);
-  --secondary: oklch(0.95 0.015 85);
-  --secondary-foreground: oklch(0.28 0.03 160);
-  --muted: oklch(0.955 0.012 85);
-  --muted-foreground: oklch(0.47 0.02 155);
-  --accent: oklch(0.72 0.1 75);
-  --accent-foreground: oklch(0.25 0.03 70);
-  --destructive: oklch(0.55 0.2 27);
-  --border: oklch(0.9 0.015 85);
-  --input: oklch(0.88 0.015 85);
-  --ring: oklch(0.52 0.08 165);
+  /* Brand colours from rennschuh.de: oxblood red, slate text, near-white backgrounds. */
+  --background: #fafafa;
+  --foreground: #414651;
+  --card: #ffffff;
+  --card-foreground: #414651;
+  --popover: #ffffff;
+  --popover-foreground: #414651;
+  --primary: #730c03;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #414651;
+  --muted: #f3f3f4;
+  --muted-foreground: #535862;
+  /* Lighter brand red for decorative details (logo ring, header line). */
+  --accent: #b5544a;
+  --accent-foreground: #ffffff;
+  --destructive: #b42318;
+  --border: #e4e4e7;
+  --input: #d4d4d8;
+  --ring: #730c03;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -135,7 +136,7 @@
   .page-backdrop {
     background-color: var(--muted);
     background-image:
-      radial-gradient(60rem 30rem at 10% -10%, oklch(0.4 0.07 165 / 0.12), transparent 60%),
-      radial-gradient(50rem 30rem at 110% 110%, oklch(0.72 0.1 75 / 0.16), transparent 60%);
+      radial-gradient(60rem 30rem at 10% -10%, rgb(115 12 3 / 0.08), transparent 60%),
+      radial-gradient(50rem 30rem at 110% 110%, rgb(65 70 81 / 0.08), transparent 60%);
   }
 }
