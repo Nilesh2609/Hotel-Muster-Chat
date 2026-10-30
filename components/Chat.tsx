@@ -16,6 +16,11 @@ const MAX_CHARS = 1000;
 const MAX_MESSAGES = 20;
 // Show the character counter only when the guest gets close to the limit.
 const COUNTER_FROM = 800;
+const TYPING_SHAPES = [
+  "rounded-full bg-primary",
+  "bg-bh-yellow",
+  "bg-bh-blue [clip-path:polygon(50%_0,100%_100%,0_100%)]",
+];
 
 function messageText(message: UIMessage): string {
   return message.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
@@ -126,13 +131,14 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
           {status === "submitted" && (
             <div className="flex items-end gap-2">
               <Monogram size="sm" />
-              <div className="flex items-center gap-1 rounded-2xl rounded-bl-md border border-border bg-card px-4 py-4 shadow-sm">
+              <div className="flex items-center gap-1.5 border-2 border-foreground bg-card px-4 py-4 shadow-[4px_4px_0_0_var(--bh-blue)]">
                 <span className="sr-only">{t.typing}</span>
-                {[0, 1, 2].map((i) => (
+                {/* Typing dots as the three Bauhaus shapes: circle, square, triangle. */}
+                {TYPING_SHAPES.map((shape, i) => (
                   <span
                     key={i}
                     aria-hidden="true"
-                    className="size-2 animate-bounce rounded-full bg-primary/60 motion-reduce:animate-none"
+                    className={`size-2.5 animate-bounce motion-reduce:animate-none ${shape}`}
                     style={{ animationDelay: `${i * 150}ms` }}
                   />
                 ))}
@@ -142,11 +148,11 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
         </div>
 
         {error && (
-          <div role="alert" className="space-y-2 rounded-2xl border border-destructive/40 bg-destructive/5 px-4 py-3 text-base">
+          <div role="alert" className="space-y-2 border-2 border-destructive bg-card px-4 py-3 text-base">
             {renderReply(t.error, t.newTab)}
             <Button
               variant="outline"
-              className="h-11 rounded-full px-4 text-sm"
+              className="h-11 border-2 border-foreground px-4 text-sm font-semibold"
               onClick={() => {
                 atBottomRef.current = true;
                 void regenerate({ body: { lang } });
@@ -163,7 +169,7 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
             <Button
               type="button"
               variant="ghost"
-              className="h-11 rounded-full px-4 text-sm text-muted-foreground hover:bg-primary/5"
+              className="h-11 px-4 text-xs font-bold tracking-[0.15em] text-foreground uppercase hover:bg-secondary"
               onClick={newChat}
             >
               <RotateCcw aria-hidden="true" />
@@ -174,7 +180,7 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
       </div>
 
       <form
-        className={`border-t border-border bg-card ${compact ? "px-3 pt-2" : "px-4 pt-3"}`}
+        className={`border-t-2 border-foreground bg-card ${compact ? "px-3 pt-2" : "px-4 pt-3"}`}
         onSubmit={(e) => {
           e.preventDefault();
           send(draft);
@@ -184,7 +190,7 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
           {t.inputLabel}
         </label>
         {/* One rounded field holds the text and the round send button; the focus ring sits on the field. */}
-        <div className="flex items-end gap-2 rounded-3xl border border-input bg-background p-1.5 pl-4 transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30">
+        <div className="flex items-end gap-2 border-2 border-foreground bg-background p-1.5 pl-4 focus-within:ring-3 focus-within:ring-ring/50 focus-within:ring-offset-2">
           <Textarea
             id="question"
             ref={inputRef}
@@ -199,7 +205,7 @@ export function Chat({ lang, t, compact = false }: { lang: Lang; t: Copy; compac
             className="max-h-40 min-h-11 flex-1 resize-none rounded-none border-0 bg-transparent px-0 py-2.5 text-base shadow-none focus-visible:ring-0 disabled:bg-transparent md:text-base"
           />
           {busy ? (
-            <Button type="button" variant="outline" className="size-11 shrink-0 rounded-full" onClick={() => stop()}>
+            <Button type="button" variant="outline" className="size-11 shrink-0 rounded-full border-2 border-foreground" onClick={() => stop()}>
               <Square aria-hidden="true" className="fill-current" />
               <span className="sr-only">{t.stop}</span>
             </Button>

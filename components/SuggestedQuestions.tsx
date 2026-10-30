@@ -1,6 +1,7 @@
 "use client";
 
 import { Bus, Car, Clock, Coffee, Dog, Waves, type LucideIcon } from "lucide-react";
+import { Shapes } from "@/components/Shapes";
 import type { SuggestionIcon } from "@/lib/copy";
 
 const ICONS: Record<SuggestionIcon, LucideIcon> = {
@@ -11,6 +12,9 @@ const ICONS: Record<SuggestionIcon, LucideIcon> = {
   waves: Waves,
   bus: Bus,
 };
+
+// Icon tiles cycle through red, yellow and blue (icon colour chosen for contrast on each).
+const TILES = ["bg-primary text-primary-foreground", "bg-bh-yellow text-foreground", "bg-bh-blue text-white"];
 
 export function SuggestedQuestions({
   label,
@@ -26,9 +30,12 @@ export function SuggestedQuestions({
   return (
     // Indented to line up with the assistant's bubble (avatar width + gap).
     <section aria-label={label} className="pl-10">
-      <h2 className="mb-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">{label}</h2>
+      <h2 className="mb-2 flex items-center gap-2 text-xs font-bold tracking-[0.15em] text-foreground uppercase">
+        <Shapes />
+        {label}
+      </h2>
       <ul className="flex flex-wrap gap-2">
-        {suggestions.map((s) => {
+        {suggestions.map((s, i) => {
           const Icon = ICONS[s.icon];
           return (
             <li key={s.label}>
@@ -36,10 +43,12 @@ export function SuggestedQuestions({
                 type="button"
                 disabled={disabled}
                 onClick={() => onPick(s.question)}
-                className="flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground shadow-xs outline-none transition-colors hover:border-primary/40 hover:bg-primary/5 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
+                className="flex min-h-11 items-stretch border-2 border-foreground bg-card text-sm font-medium text-foreground outline-none transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_var(--foreground)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 disabled:opacity-50 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                <Icon aria-hidden="true" className="size-4 text-primary" />
-                {s.label}
+                <span aria-hidden="true" className={`grid w-10 place-items-center border-r-2 border-foreground ${TILES[i % 3]}`}>
+                  <Icon className="size-4" />
+                </span>
+                <span className="flex items-center px-3">{s.label}</span>
               </button>
             </li>
           );

@@ -1,15 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Jost } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
+// Jost: free geometric sans in the spirit of Futura, the typical Bauhaus-era typeface.
+const jost = Jost({
   variable: "--font-sans",
-  subsets: ["latin"],
-});
-
-// Serif for the hotel name and headings: classic, but still friendly.
-const fraunces = Fraunces({
-  variable: "--font-serif",
   subsets: ["latin"],
 });
 
@@ -51,7 +46,7 @@ export default function RootLayout({
   return (
     <html
       lang="de"
-      className={`${geistSans.variable} ${fraunces.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${jost.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

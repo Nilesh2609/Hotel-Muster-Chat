@@ -34,28 +34,41 @@ export default function Home() {
   }, [lang]);
 
   return (
-    <div className={`flex h-dvh justify-center ${embed ? "bg-background" : "page-backdrop md:p-6"}`}>
+    <div
+      className={`relative flex h-dvh justify-center overflow-hidden ${embed ? "bg-background" : "page-backdrop md:p-6"}`}
+    >
+      {/* Desktop only: big Bauhaus shapes behind the chat card. */}
+      {!embed && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block">
+          <span className="absolute -top-24 -left-24 size-96 rounded-full bg-bh-yellow" />
+          <span className="absolute top-1/3 left-[8%] h-3 w-64 -rotate-45 bg-foreground" />
+          <span className="absolute right-[6%] -bottom-16 size-80 bg-bh-blue" />
+          <span className="absolute top-12 right-[10%] size-48 bg-primary [clip-path:polygon(50%_0,100%_100%,0_100%)]" />
+          <span className="absolute bottom-[18%] left-[12%] size-24 rounded-full border-[10px] border-foreground" />
+        </div>
+      )}
       <main
-        className={`flex h-full w-full max-w-[680px] flex-col overflow-hidden bg-background ${
-          embed ? "" : "md:rounded-3xl md:border md:border-border md:shadow-2xl md:shadow-primary/10"
+        className={`relative flex h-full w-full max-w-[680px] flex-col overflow-hidden bg-background ${
+          embed ? "" : "md:border-2 md:border-foreground md:shadow-[10px_10px_0_0_var(--foreground)]"
         }`}
       >
         {embed ? (
           // No visible header in embed mode; the page still needs one heading for screen readers.
           <h1 className="sr-only">{t.title}</h1>
         ) : (
-          <header className="relative flex items-center gap-3 border-b border-border bg-card px-4 py-3">
+          <header className="relative flex items-center gap-3 bg-card px-4 pt-3 pb-4">
             <Monogram />
             <div className="min-w-0 flex-1">
-              <h1 className="truncate font-heading text-xl leading-tight font-semibold">{t.title}</h1>
+              <h1 className="truncate font-heading text-[17px] leading-tight font-bold tracking-[0.04em] uppercase sm:text-xl sm:tracking-[0.08em]">{t.title}</h1>
               <p className="truncate text-sm text-muted-foreground">{t.subtitle}</p>
             </div>
             <LanguageToggle lang={lang} onChange={setChosen} label={t.languageLabel} />
-            {/* Thin brand-red line under the header. */}
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-accent to-transparent"
-            />
+            {/* Red–yellow–blue bar under the header. */}
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 flex h-1.5">
+              <span className="flex-[3] bg-primary" />
+              <span className="flex-1 bg-bh-yellow" />
+              <span className="flex-[2] bg-bh-blue" />
+            </span>
           </header>
         )}
 

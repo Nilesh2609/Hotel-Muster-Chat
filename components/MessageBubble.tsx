@@ -20,7 +20,7 @@ function linkProps(href: string) {
 }
 
 const linkClass =
-  "font-medium text-primary underline underline-offset-2 break-words outline-none focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50";
+  "font-semibold text-primary underline decoration-2 underline-offset-2 break-words outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
 function renderInline(text: string, keyPrefix: string, newTabLabel: string): ReactNode[] {
   const nodes: ReactNode[] = [];
@@ -140,8 +140,8 @@ export function MessageBubble({
       <div
         className={
           isUser
-            ? "max-w-[85%] rounded-2xl rounded-br-md bg-primary px-4 py-3 text-base text-primary-foreground shadow-sm"
-            : "max-w-[85%] space-y-2 rounded-2xl rounded-bl-md border border-border bg-card px-4 py-3 text-base leading-relaxed text-card-foreground shadow-sm"
+            ? "max-w-[85%] border-2 border-foreground bg-primary px-4 py-3 text-base text-primary-foreground shadow-[4px_4px_0_0_var(--bh-yellow)]"
+            : "max-w-[85%] space-y-2 border-2 border-foreground bg-card px-4 py-3 text-base leading-relaxed text-card-foreground shadow-[4px_4px_0_0_var(--bh-blue)]"
         }
       >
         {/* Speaker name for screen readers; sighted users see it from side, avatar and colour. */}
