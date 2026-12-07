@@ -1,6 +1,6 @@
-# Rennschuh Chat
+# Muster Chat
 
-Prototype AI guest chatbot for Hotel Rennschuh, Göttingen: answers guest questions in German or English from the hotel's own knowledge base.
+Prototype AI guest chatbot for Hotel Muster, Musterstadt: answers guest questions in German or English from the hotel's own knowledge base.
 
 ## Local setup
 

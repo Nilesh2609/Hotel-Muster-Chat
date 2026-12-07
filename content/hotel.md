@@ -1,40 +1,36 @@
 # Hotel basics
 
-Source: rennschuh.de, collected 26.10.2026, updated 27.10.2026. Verify with the manager before the demo.
+Hotel Muster is a fictional sample hotel used for this prototype. All names, contacts and figures below are illustrative, not data from a real hotel.
 
 ## Name and contact
-- Hotel Rennschuh (company: Hotel Rennschuh GmbH & Co. KG)
-- Tagline: "unterwegs zuhause sein!" (feel at home while on the road)
-- Address: Kasseler Landstr. 93, 37081 Göttingen, Germany
-- Phone: +49 551 9009-0
-- Email: hotel@rennschuh.de
-- Website: https://www.rennschuh.de (German and English)
-- Book online: https://www.secure-hotel-booking.com/smart/Hotel-Rennschuh-Gottingen/2Q43/de/
+- Hotel Muster (sample hotel)
+- Tagline: "Wie zuhause, nur unterwegs" (like home, just on the road)
+- Address: Musterstraße 1, 12345 Musterstadt, Germany
+- Phone: +49 000 123456-0
+- Email: info@hotel-muster.example
+- Website: https://www.hotel-muster.example (German and English)
+- Book online: https://www.hotel-muster.example/booking
 
 ## Reception hours
-- Monday: 06:30–01:00
-- Tuesday to Friday: 06:30–00:00
+- Monday to Friday: 06:30–00:00
 - Saturday, Sunday and public holidays: 07:00–00:00
 - Outside these hours, a night porter can be reached by phone or via the doorbell at the main entrance.
 
 ## About the hotel
-- Family-run hotel, founded on 1 May 1972 by Helmut Rennschuh with 40 rooms.
-- Helmut Rennschuh left his parents' business in the southern Harz to start his own hotel in Göttingen. One of his guiding principles: "Sparen – im Sinne des Gastes" (save money, in the guest's interest).
-- His daughter Katharina Schüle-Rennschuh took over in October 1991, aged 23, after studying in Munich and Geneva.
-- 100% family-owned, run by three generations since 1972.
-- Today: more than 100 rooms and apartments.
-- Management: Katharina Schüle-Rennschuh (managing partner) and Maja Miklitz (managing director).
-- Over the years: swimming pool, new guest rooms, a seminar annex, elevators and an expanded restaurant were added.
-- Location: directly at the A7/A38 motorways, close to the ICE train station, about 3 km from Göttingen city centre.
+- Family-run business hotel on the edge of Musterstadt, a mid-sized German university town.
+- Opened in the 1970s with a few dozen rooms and grown step by step since then.
+- Today: about 100 rooms.
+- Over the years: an indoor pool, new guest rooms, a seminar annex, elevators and a larger restaurant were added.
+- Location: close to the motorway and the main train station, about 3 km from the city centre.
 
 ## Jobs
 - Currently hiring: service and kitchen staff (m/f/d).
-- Apply online: https://www.rennschuh.de/de/hotelinfos/jobs-karriere/
+- Apply via the website: https://www.hotel-muster.example/jobs
 
 ## What's on site
 - Rooms: 6 room types (see rooms)
-- Breakfast buffet, restaurant "Gasthaus Rennschuh", hotel bar
+- Breakfast buffet, restaurant "Gasthaus Muster", hotel bar
 - Indoor pool, infrared cabin, Finnish sauna
-- Meeting and event rooms (27–125 m²)
+- Meeting and event rooms (about 30–120 m²)
 - Free parking, free bicycle storage
 - Free Wi-Fi throughout the hotel

@@ -1,4 +1,4 @@
-# CLAUDE.md: Rennschuh Chat (AI guest chatbot prototype)
+# CLAUDE.md: Muster Chat (AI guest chatbot prototype)
 
 This file is the source of truth for this project. Read it fully before doing anything.
 When a task is done, update the **Roadmap** checkboxes at the bottom.
@@ -7,10 +7,10 @@ When a task is done, update the **Roadmap** checkboxes at the bottom.
 
 ## 1. What we're building
 
-A **prototype** web chatbot for Hotel Rennschuh (Göttingen). Guests ask questions in German or English and get short, correct answers from the hotel's own knowledge base.
+A **prototype** web chatbot for Hotel Muster (Musterstadt). Guests ask questions in German or English and get short, correct answers from the hotel's own knowledge base.
 
 - Same pattern as Nilesh's portfolio chatbot (repo `Nilesh2609/nileshai`): Markdown knowledge files in `content/`, loaded into the system prompt, answered by Gemini with Groq as the fallback, via the Vercel AI SDK.
-- **Separate repo and separate app** from Rennschuh Voice. No shared code or database.
+- **Separate repo and separate app** from Muster Voice. No shared code or database.
 - **Budget: €0.** Gemini free tier, Groq free tier, Vercel Hobby. No card on any account.
 - **Prototype only:** test chats by Nilesh. No real guest data until a paid model tier, a privacy notice and a lawyer/IHK review are in place.
 - Guest-facing UI in **German (default) and English**. All UI strings in `lib/copy.ts`, both languages.
@@ -22,7 +22,7 @@ A **prototype** web chatbot for Hotel Rennschuh (Göttingen). Guests ask questio
 3. `scripts/eval.ts`: automated test questions run against the answer function
 
 ### Out of scope (do NOT build unless asked)
-Bookings, availability checks, table reservations, saving requests, a staff board, storing chats, login/auth, voice, embedding on rennschuh.de, analytics, any paid service, RAG/vector database (the knowledge base is small enough for the prompt).
+Bookings, availability checks, table reservations, saving requests, a staff board, storing chats, login/auth, voice, embedding on the hotel's website, analytics, any paid service, RAG/vector database (the knowledge base is small enough for the prompt).
 
 ---
 
@@ -82,16 +82,16 @@ scripts/eval.ts ── answerQuestion() (same function as the route) ── prin
 |---|---|
 | `content/hotel.md` | Contact, reception hours, history, management, what's on site |
 | `content/rooms.md` | Room types, "from" prices, equipment, booking notes |
-| `content/food-drink.md` | Breakfast, Gasthaus Rennschuh, hotel bar |
+| `content/food-drink.md` | Breakfast, Gasthaus Muster, hotel bar |
 | `content/wellness.md` | Pool, infrared cabin, sauna |
 | `content/arrival.md` | Check-in/out, car, parking, bike, bus, distances |
 | `content/policies.md` | Cancellation, payment, pets, smoking, accessibility |
 | `content/events.md` | Meetings and celebrations |
-| `content/surroundings.md` | Göttingen sights, day trips |
+| `content/surroundings.md` | Musterstadt sights, day trips |
 | `content/sustainability.md` | Energy, sourcing, audits |
 | `content/unknowns.md` | What the bot must never guess |
 
-Source: rennschuh.de, collected 26.10.2026. Facts are checked with the hotel manager before the demo. When a fact changes, edit the Markdown file only, never the code.
+Hotel Muster is a fictional sample hotel: every fact, contact and price here is illustrative. When a fact changes, edit the Markdown file only, never the code.
 
 ---
 
@@ -165,7 +165,7 @@ evals/questions.json
 3. `npm install ai @ai-sdk/react @ai-sdk/google @ai-sdk/groq`
 4. Create `lib/copy.ts` with `de` and `en` objects (title, welcome message with AI disclosure, input placeholder, send, error, contact labels, footer note).
 5. Placeholder `app/page.tsx`: hotel name, the welcome message in German, a disabled input. Mobile-first container.
-6. Metadata: title "Hotel Rennschuh – Chat", mobile viewport, `lang="de"` on `<html>`.
+6. Metadata: title "Hotel Muster – Chat", mobile viewport, `lang="de"` on `<html>`.
 7. Create `.env.example` with the two keys (empty values). Make sure `.env.local` is in `.gitignore`.
 8. `README.md`: what it is (1 line), local setup, env vars table from section 8, how to edit the knowledge base.
 9. `git init`, first commit: `chore: initialize Next.js + Tailwind + shadcn + AI SDK`.
@@ -182,7 +182,7 @@ evals/questions.json
 ## Roadmap
 
 - [ ] 0. Knowledge base checked with the hotel manager (manual)
-- [x] 1. Initialize + deploy (live: https://rennschuh-chat.vercel.app)
+- [x] 1. Initialize + deploy (live: https://muster-chat.vercel.app)
 - [x] 2. Knowledge base loader, LLM router, `/api/chat`
 - [x] 3. Chat UI (DE/EN, suggested questions, contact bar)
 - [x] 4. Guardrails + eval script (20 questions): 20/20 on 28.10.2026 (all answered by Groq; Gemini speed still to measure)
@@ -190,13 +190,13 @@ evals/questions.json
 
 ## Decision log
 
-- 2026-10-26: Guest chatbot = separate prototype (own repo and app, not part of Rennschuh Voice), built on the nileshai pattern: Markdown knowledge base in the prompt, Gemini 2.5 Flash with Groq fallback, €0. FAQ only; no bookings, no stored data. German + English.
+- 2026-10-26: Guest chatbot = separate prototype (own repo and app, not part of Muster Voice), built on the nileshai pattern: Markdown knowledge base in the prompt, Gemini 2.5 Flash with Groq fallback, €0. FAQ only; no bookings, no stored data. German + English.
 - 2026-10-26: Groq fallback model changed from `llama-3.3-70b-versatile` to `openai/gpt-oss-120b`. Groq shut down Llama 3.3 70B on the free tier on 16 Aug 2026 and names GPT-OSS 120B as its stable replacement. (Note: `gemini-2.5-flash` has no Gemini API shutdown date yet but is retired on Google Cloud as of 20 Oct 2026; keep its model name in one constant.)
 - 2026-10-26: Knowledge base received as one file and split into the 10 `content/` files word for word (approved by Nilesh).
 - 2026-10-28: Gemini model changed from `gemini-2.5-flash` to `gemini-3.6-flash`. With a new free API key, Google answered 404 (model not found) for 2.5 Flash, although its docs still list it. 3.6 Flash is free, stable, and Google's named replacement for the 2.5 Flash previews. Thinking set to `thinkingLevel: "low"` (Gemini 3 models use levels, not a token budget).
 - 2026-10-28: Groq fallback now also triggers when Gemini is overloaded or briefly down (HTTP 500/502/503/504, "UNAVAILABLE"), not only on 429. Gemini returned 503 during testing and the guest got an error instead of an answer (approved by Nilesh).
 - 2026-10-28: Gemini thinking lowered from `low` to `minimal`. Live answers took 7–9 s with `low` (target ≤ 5 s). Quality to be confirmed by the Task 4 eval (approved by Nilesh).
 - 2026-10-30: UI restyled: warm cream background, forest-green primary, brass accent, Fraunces serif for the hotel name (via `next/font`, no new dependency), "R" monogram as logo and assistant avatar, round composer with icon send button, icons on suggested questions, "Book online" as the main contact action. Behaviour and copy rules unchanged.
-- 2026-10-30: Colours switched to the rennschuh.de brand: primary #730c03 (oxblood red), text #414651, background #FAFAFA (taken from the site's CSS). Monogram now "HR" as in the hotel logo (approved by Nilesh).
+- 2026-10-30: Colours switched to one brand red: primary #730c03 (oxblood red), text #414651, background #FAFAFA. Monogram "HM" (Hotel Muster).
 - 2026-10-30: UI restyled in Bauhaus style: square shapes with thick ink borders, hard offset shadows, red–yellow–blue (red = hotel brand #730c03, plus blue #1d4e89 and yellow #f2b705), Jost font (geometric sans, replaces Geist/Fraunces via `next/font`, no new dependency), circle/square/triangle motifs. Yellow is never used behind white text.
 - 2026-10-30: Bauhaus style rejected by Nilesh. UI now utilitarian: paper/ink palette with the brand red #730c03 as the only accent, Geist + Geist Mono (mono for labels, numbers, status), 1px rules and square corners, no shadows or decoration, suggested questions as a numbered index list, visible speaker labels above messages.

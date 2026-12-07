@@ -1,17 +1,16 @@
-# Göttingen and the area
+# Musterstadt and the area
 
-Source: rennschuh.de, collected 26.10.2026. Reception gives personal tips.
+Sample content for the fictional Hotel Muster. Reception gives personal tips.
 
-## In Göttingen (city centre about 3 km away)
+## In Musterstadt (city centre about 3 km away)
 - Old town with half-timbered houses, small shops and cafés.
-- Gänseliesel: the goose-girl statue and city landmark. New doctoral graduates traditionally kiss her.
-- Alter Botanischer Garten (Old Botanical Garden), founded 1736, with Café Botanik.
-- Wilhelmsplatz with the Alte Aula and the historic student prison (Karzer).
+- Marktplatz with the historic town hall and its fountain, the city's landmark.
+- The old botanical garden with a small café.
+- The university quarter with historic lecture halls.
 - Concerts, theatre, readings, exhibitions and city festivals. The Christmas market is a highlight before Christmas.
-- Event calendar: https://www.goettingen-tourismus.de
+- Event calendar: on the city's tourism website, or ask reception.
 
 ## Day trips
-- Harz mountains and Harz National Park: forests, lakes and hiking trails, including routes up the Brocken, the highest peak in northern Germany.
-- Harzer Schmalspurbahn: historic narrow-gauge railway.
-- Towns for day trips: Wernigerode, Braunlage, Quedlinburg.
-- Weser Uplands (Weserbergland).
+- The nearby low mountain range: forests, lakes and hiking trails.
+- A historic narrow-gauge railway.
+- Several small half-timbered towns within an hour by car.
