@@ -1,16 +1,16 @@
 # Arrival, departure and getting here
 
-Source: rennschuh.de, collected 26.10.2026.
+Sample content for the fictional Hotel Muster.
 
 ## Check-in and check-out
 - Check-in: from 15:00.
 - Check-out: by 11:00.
-- Late check-out: on request, subject to availability. Fees may apply (per the terms, a late departure can be charged as an extra night).
+- Late check-out: on request, subject to availability. Fees may apply (a late departure can be charged as an extra night).
 - Early departure: a fee may apply. Ask reception, ideally before arrival.
 
 ## By car
-- A7 motorway, exit 73 (Göttingen). Follow signs towards the city centre ("stadteinwärts").
-- After about 1,000 m the hotel is on the right, after McDonald's and a Shell petrol station.
+- Leave the motorway at the Musterstadt exit and follow signs towards the city centre ("Zentrum").
+- After about 1 km the hotel is on the right.
 
 ## Parking
 - Free parking directly at the hotel for cars, buses and trucks.
@@ -21,16 +21,14 @@ Source: rennschuh.de, collected 26.10.2026.
 - Free bicycle storage in the underground garage. Ask at reception.
 
 ## By train and bus
-From Göttingen station (Bahnhof/ZOB):
-- Bus 62 from stop A to "Harzstraße", then about 450 m on foot.
-- Or bus 120, 121 or 122 from stop K, or bus 61 from stop A, to "Rehbachstraße", then about 200 m on foot.
+From Musterstadt main station:
+- City bus line 1 to the stop "Musterstraße", then about 300 m on foot.
 
-From the city centre ("Weender Straße West" or "Markt"):
-- Bus 32 towards Kauf Park to "Siekweg", then about 430 m on foot.
-- Or bus 31 to "Krugstraße", then about 550 m on foot.
+From the city centre ("Marktplatz"):
+- City bus line 2 to the stop "Musterstraße", then about 300 m on foot.
 
-Timetables: https://www.goevb.de
+Timetables: see the local transport company's website, or ask reception.
 
 ## Distances
-- Göttingen city centre: about 3 km (car, bus or bicycle).
+- Musterstadt city centre: about 3 km (car, bus or bicycle).
 - Supermarkets, restaurants and cafés are within walking distance.

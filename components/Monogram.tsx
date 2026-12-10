@@ -1,4 +1,4 @@
-// The hotel's "HR" monogram as a plain brand-red square (the logo colour on rennschuh.de).
+// The hotel's "HM" monogram (Hotel Muster) as a plain brand-red square.
 // Decorative only: the hotel name is always written out next to it.
 export function Monogram() {
   return (
@@ -6,7 +6,7 @@ export function Monogram() {
       aria-hidden="true"
       className="grid size-11 shrink-0 place-items-center bg-primary font-mono text-sm font-semibold text-primary-foreground"
     >
-      HR
+      HM
     </span>
   );
 }

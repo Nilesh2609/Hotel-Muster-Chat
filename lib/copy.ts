@@ -3,12 +3,12 @@
 // (the knowledge base in content/hotel.md holds the same facts for the bot).
 
 export const contact = {
-  phoneDisplay: "+49 551 9009-0",
-  phoneHref: "tel:+4955190090",
-  email: "hotel@rennschuh.de",
-  emailHref: "mailto:hotel@rennschuh.de",
+  phoneDisplay: "+49 000 123456-0",
+  phoneHref: "tel:+490001234560",
+  email: "info@hotel-muster.example",
+  emailHref: "mailto:info@hotel-muster.example",
   bookingUrl:
-    "https://www.secure-hotel-booking.com/smart/Hotel-Rennschuh-Gottingen/2Q43/de/",
+    "https://www.hotel-muster.example/booking",
 } as const;
 
 export type Lang = "de" | "en";
@@ -57,10 +57,10 @@ const contactEn = `You can reach us at ${contact.phoneDisplay} or ${contact.emai
 
 export const copy: Record<Lang, Copy> = {
   de: {
-    title: "Hotel Rennschuh",
-    subtitle: "Göttingen · KI-Assistent",
+    title: "Hotel Muster",
+    subtitle: "Musterstadt · KI-Assistent",
     welcome:
-      "Willkommen im Hotel Rennschuh! Ich bin der KI-Assistent des Hotels. Sie können mir Fragen zu Zimmern, Frühstück, Anfahrt und mehr stellen – auf Deutsch oder Englisch.",
+      "Willkommen im Hotel Muster! Ich bin der KI-Assistent des Hotels. Sie können mir Fragen zu Zimmern, Frühstück, Anfahrt und mehr stellen – auf Deutsch oder Englisch.",
     inputLabel: "Ihre Frage",
     inputPlaceholder: "Stellen Sie Ihre Frage …",
     send: "Senden",
@@ -100,10 +100,10 @@ export const copy: Record<Lang, Copy> = {
     },
   },
   en: {
-    title: "Hotel Rennschuh",
-    subtitle: "Göttingen · AI assistant",
+    title: "Hotel Muster",
+    subtitle: "Musterstadt · AI assistant",
     welcome:
-      "Welcome to Hotel Rennschuh! I'm the hotel's AI assistant. Ask me about rooms, breakfast, getting here and more – in English or German.",
+      "Welcome to Hotel Muster! I'm the hotel's AI assistant. Ask me about rooms, breakfast, getting here and more – in English or German.",
     inputLabel: "Your question",
     inputPlaceholder: "Type your question …",
     send: "Send",

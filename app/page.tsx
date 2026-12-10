@@ -17,7 +17,7 @@ const browserLang = (): Lang => {
   return navigator.language.toLowerCase().startsWith("de") ? "de" : "en";
 };
 const serverLang = (): Lang => "de";
-// ?embed=1: compact layout without the header, for a later iframe on rennschuh.de.
+// ?embed=1: compact layout without the header, for a later iframe on the hotel's website.
 const isEmbed = () => new URLSearchParams(window.location.search).get("embed") === "1";
 const serverEmbed = () => false;
 

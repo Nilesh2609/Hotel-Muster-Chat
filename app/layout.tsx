@@ -14,16 +14,16 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "KI-Assistent von Hotel Rennschuh, Göttingen (Prototyp) · AI assistant of Hotel Rennschuh, Göttingen (prototype)";
+  "KI-Assistent von Hotel Muster, Musterstadt (Prototyp) · AI assistant of Hotel Muster, Musterstadt (prototype)";
 
 export const metadata: Metadata = {
-  title: "Hotel Rennschuh – Chat",
+  title: "Hotel Muster – Chat",
   description,
   // Link preview (WhatsApp, LinkedIn, …) in both languages: German first, English second.
   openGraph: {
     type: "website",
-    siteName: "Hotel Rennschuh",
-    title: "Hotel Rennschuh – Chat",
+    siteName: "Hotel Muster",
+    title: "Hotel Muster – Chat",
     description,
     locale: "de_DE",
     alternateLocale: ["en_GB"],

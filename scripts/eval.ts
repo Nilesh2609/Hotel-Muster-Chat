@@ -1,7 +1,7 @@
 // Runs the 20 test questions in evals/questions.json and prints a pass/fail table.
 //
 //   npm run eval                                            → calls answerQuestion() directly (needs .env.local)
-//   npm run eval -- --url https://rennschuh-chat.vercel.app → asks the deployed site instead (no local keys needed)
+//   npm run eval -- --url https://muster-chat.vercel.app → asks the deployed site instead (no local keys needed)
 //
 // Full answers are written to evals/results-<date>.md (git-ignored). Read them yourself:
 // keyword checks can't judge tone.
@@ -97,7 +97,7 @@ function cell(text: string): string {
 async function main() {
   const urlFlag = process.argv.indexOf("--url");
   const baseUrl = urlFlag !== -1 ? process.argv[urlFlag + 1] : undefined;
-  if (urlFlag !== -1 && !baseUrl) throw new Error("--url needs an address, e.g. --url https://rennschuh-chat.vercel.app");
+  if (urlFlag !== -1 && !baseUrl) throw new Error("--url needs an address, e.g. --url https://muster-chat.vercel.app");
 
   const file = path.join(process.cwd(), "evals", "questions.json");
   const questions = JSON.parse(await readFile(file, "utf8")) as Question[];
